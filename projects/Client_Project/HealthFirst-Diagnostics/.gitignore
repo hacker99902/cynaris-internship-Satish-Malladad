@@ -31,4 +31,9 @@ data/audio/
 # Generated datasets (if large)
 data/datasets/
 
-data/
+# Generated clinical transcripts and SOAP notes
+outputs/transcripts/
+outputs/soap_notes/
+
+# Reference clinical datasets
+data/reference_transcripts/

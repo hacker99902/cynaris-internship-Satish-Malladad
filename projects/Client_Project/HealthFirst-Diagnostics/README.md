@@ -1,25 +1,42 @@
-# HealthFirst Diagnostics – Medical Audio Transcription
+# HealthFirst Diagnostics – Medical Audio Transcription and SOAP Generation
 
-An AI-powered medical audio transcription and evaluation pipeline built using **OpenAI Whisper** and **JiWER**. The system converts medical audio recordings into text, applies basic medical terminology cleaning, and evaluates transcription accuracy using Word Error Rate (WER).
+An AI-powered medical audio processing pipeline built using **OpenAI Whisper**, **PyTorch**, **LangChain**, and **Groq**.
+
+The system converts medical audio recordings into text, cleans medical terminology, generates structured SOAP notes, and evaluates transcription accuracy using Word Error Rate (WER).
 
 ## Project Overview
 
-This project was developed as part of the Cynaris Solutions internship client project for HealthFirst Diagnostics.
+This project was developed as part of the Cynaris Solutions AI/ML internship client project for HealthFirst Diagnostics.
 
-The objective is to build a reliable medical audio transcription pipeline that can process clinical recordings, generate text transcripts, and measure transcription accuracy against reference transcripts.
+The objective is to build a medical audio documentation pipeline that:
 
-The system processes multiple audio recordings in batch and generates both raw and cleaned transcripts along with evaluation reports.
+- Transcribes clinical audio recordings using a locally running Whisper model.
+- Expands commonly used medical abbreviations.
+- Corrects selected high-confidence medical spelling errors.
+- Converts cleaned transcripts into structured SOAP notes using an LLM.
+- Evaluates transcription accuracy against reference transcripts.
 
 ## Key Features
 
-- **Medical Audio Transcription:** Converts medical audio recordings into text using OpenAI Whisper.
+### Week 1 – Medical Audio Transcription and Evaluation
+
+- **Medical Audio Transcription:** Converts audio recordings into text using OpenAI Whisper.
 - **Batch Processing:** Processes multiple audio files automatically.
-- **CPU and GPU Support:** Automatically detects available CUDA-enabled GPU hardware and falls back to CPU when GPU acceleration is unavailable.
-- **Medical Text Cleaning:** Expands commonly used medical abbreviations.
+- **CPU and GPU Support:** Automatically detects CUDA availability and falls back to CPU.
+- **Raw and Cleaned Transcripts:** Saves transcription outputs separately.
 - **WER Evaluation:** Calculates Word Error Rate using JiWER.
 - **Normalized WER:** Provides an additional diagnostic evaluation after text normalization.
-- **CSV Reports:** Saves individual transcription evaluation results in CSV format.
-- **Modular Architecture:** Separates transcription, text cleaning, audio processing, and evaluation logic.
+- **CSV Reports:** Saves transcription evaluation results in CSV format.
+
+### Week 3 – Medical Term Cleaning and SOAP Generation
+
+- **Medical Abbreviation Expansion:** Expands abbreviations such as BP, HR, SOB, HTN, and H/O.
+- **Medical Spelling Correction:** Corrects selected known spelling errors such as Hypertention → Hypertension and Tachicardia → Tachycardia.
+- **LLM-Based SOAP Formatting:** Uses Groq through LangChain to convert cleaned transcripts into structured clinical notes.
+- **Structured Documentation:** Organizes information into Subjective, Objective, Assessment, and Plan.
+- **Clinical Accuracy Rules:** Instructs the LLM not to invent diagnoses, treatments, measurements, or missing information.
+- **Batch SOAP Processing:** Generates SOAP notes for multiple recordings.
+- **Separate Output Directories:** Stores transcripts and SOAP notes independently.
 
 ## Technology Stack
 
@@ -28,21 +45,25 @@ The system processes multiple audio recordings in batch and generates both raw a
 | Programming Language | Python |
 | Speech Recognition | OpenAI Whisper |
 | Deep Learning Framework | PyTorch |
-| Evaluation | JiWER |
 | Audio Processing | FFmpeg |
-| Data Handling | Pandas |
+| Medical Text Cleaning | Python, Regular Expressions |
+| LLM Integration | LangChain |
+| LLM Provider | Groq |
+| SOAP Generation Model | openai/gpt-oss-120b |
+| Evaluation | JiWER |
+| Configuration | python-dotenv |
 | Hardware Acceleration | CPU / CUDA-enabled GPU |
 
 ## Hardware Compatibility
 
-The application supports execution on:
+The application supports:
 
 - **CPU:** Runs on systems without a supported GPU.
 - **GPU:** Uses CUDA acceleration when a compatible NVIDIA GPU and CUDA-enabled PyTorch installation are available.
 
-The application automatically selects the available execution device.
+Processing speed depends on the selected Whisper model and available hardware resources.
 
-No specific GPU model is required. Processing speed depends on the selected Whisper model and available hardware resources.
+The Groq-powered SOAP formatting component requires an internet connection and a configured Groq API key.
 
 ## Project Structure
 
@@ -51,13 +72,7 @@ HealthFirst-Diagnostics/
 │
 ├── data/
 │   ├── audio/
-│   │   ├── aiml_medical_audio_01.mp3
-│   │   └── ...
-│   │
 │   └── reference_transcripts/
-│       ├── aiml_medical_transcripts_reference.json
-│       ├── generated/
-│       └── generated_spoken/
 │
 ├── models/
 │
@@ -65,24 +80,33 @@ HealthFirst-Diagnostics/
 │
 ├── outputs/
 │   ├── transcripts/
-│   │   ├── aiml_medical_audio_01_raw.txt
-│   │   ├── aiml_medical_audio_01_cleaned.txt
-│   │   └── ...
+│   │   ├── *_raw.txt
+│   │   └── *_cleaned.txt
 │   │
-│   └── evaluation_spoken_only.csv
+│   ├── soap_notes/
+│   │   └── *_soap.txt
+│   │
+│   ├── evaluation_spoken_only.csv
+│   ├── batch_soap_summary.csv
+│   └── batch_soap_formatter_summary.csv
 │
 ├── src/
 │   ├── audio_loader.py
 │   ├── transcriber.py
 │   ├── medical_cleaner.py
+│   ├── soap_formatter.py
 │   ├── pipeline.py
 │   ├── evaluation.py
 │   ├── batch_evaluation.py
-│   ├── prepare_references.py
-│   └── batch_transcription.py
+│   ├── batch_transcription.py
+│   ├── batch_soap_processing.py
+│   ├── batch_soap_formatter.py
+│   └── prepare_references.py
 │
 ├── main.py
 ├── requirements.txt
+├── .env
+├── .gitignore
 └── README.md
 ```
 
@@ -127,142 +151,175 @@ sudo apt update
 sudo apt install ffmpeg
 ```
 
-**Windows:**
-
-Install FFmpeg and ensure it is added to your system PATH.
-
 ### 4. Configure PyTorch
 
 Install a PyTorch build compatible with your system.
 
-For CPU execution, install the CPU version of PyTorch.
+For GPU execution, install a CUDA-enabled PyTorch build compatible with your NVIDIA GPU drivers.
 
-For GPU execution, install a CUDA-enabled PyTorch build compatible with your NVIDIA GPU drivers and system configuration.
-
-Official installation instructions:
+Official instructions:
 
 https://pytorch.org/get-started/locally/
+
+### 5. Configure Groq API Key
+
+Create a `.env` file in the project root:
+
+```env
+GROQ_API_KEY=your_groq_api_key_here
+```
+
+The application loads the API key using `python-dotenv`.
+
+Never commit the `.env` file or expose your API key publicly.
 
 ## Usage
 
 ### 1. Add Audio Recordings
 
-Place the audio files inside:
+Place medical audio files inside:
 
 ```text
 data/audio/
 ```
 
-Supported audio formats include:
-
-- MP3
-- WAV
-- M4A
-- FLAC
-- OGG
-- MPEG
-- WebM
+Supported formats include MP3, WAV, M4A, FLAC, and OGG.
 
 ### 2. Run Batch Transcription
-
-From the project root, execute:
 
 ```bash
 python -m src.batch_transcription
 ```
 
-The default Whisper model is `small.en`.
+This generates raw and cleaned transcripts for the available audio recordings.
 
-To select another supported model:
-
-```bash
-python -m src.batch_transcription --model base
-```
-
-Available models:
-
-- tiny
-- base
-- small
-- small.en
-- medium
-
-Whisper automatically downloads the selected model if it is not already available locally.
-
-### 3. Generated Transcripts
-
-The transcription pipeline generates two files for every audio recording:
-
-**Raw transcript:**
-```text
-aiml_medical_audio_01_raw.txt
-```
-
-**Cleaned transcript:**
-```text
-aiml_medical_audio_01_cleaned.txt
-```
-
-All generated transcripts are saved in:
-
-```text
-outputs/transcripts/
-```
-
-### 4. Run WER Evaluation
-
-Execute:
+### 3. Run WER Evaluation
 
 ```bash
 python -m src.batch_evaluation
 ```
 
-The evaluation script compares the generated raw transcripts against the audio-aligned reference transcripts.
-
-The final evaluation report is saved as:
+The evaluation report is saved in:
 
 ```text
 outputs/evaluation_spoken_only.csv
 ```
 
-## System Workflow
+### 4. Run Complete Medical Audio-to-SOAP Pipeline
+
+```bash
+python -m src.batch_soap_processing
+```
+
+This performs the complete workflow:
+
+1. Transcribes audio using Whisper.
+2. Cleans medical terminology.
+3. Generates SOAP notes using Groq.
+4. Saves raw transcripts, cleaned transcripts, and SOAP notes.
+5. Generates a batch processing summary.
+
+SOAP notes are saved in:
 
 ```text
-       Medical Audio Files
-                |
-                v
-         Audio Loading
-                |
-                v
-       Whisper Transcription
-                |
-                v
-         Raw Transcript
-                |
-                v
-       Medical Text Cleaning
-                |
-                v
-       Cleaned Transcript
-                |
-                v
-          Save Outputs
-                |
-                v
-       Reference Comparison
-                |
-                v
-          WER Evaluation
-                |
-                v
-         Evaluation CSV
+outputs/soap_notes/
 ```
+
+### 5. Regenerate SOAP Notes Without Running Whisper Again
+
+```bash
+python -m src.batch_soap_formatter
+```
+
+This reads the existing cleaned transcripts and generates SOAP notes using Groq.
+
+It is useful when modifying the SOAP prompt or improving formatting rules because it avoids repeating audio transcription.
+
+The summary is saved as:
+
+```text
+outputs/batch_soap_formatter_summary.csv
+```
+
+## System Workflow
+
+### Complete Processing Pipeline
+
+```text
+         Medical Audio Files
+                  |
+                  v
+            Audio Loading
+                  |
+                  v
+         Local Whisper Model
+                  |
+                  v
+           Raw Transcript
+                  |
+                  v
+        Medical Text Cleaner
+                  |
+                  v
+          Cleaned Transcript
+                  |
+                  v
+        Groq LLM via LangChain
+                  |
+                  v
+           SOAP Formatter
+                  |
+                  v
+             SOAP Note
+                  |
+                  v
+          Save All Outputs
+```
+
+### SOAP Note Structure
+
+| Section | Description |
+|---|---|
+| Subjective | Patient-reported symptoms, complaints, and relevant history |
+| Objective | Explicitly documented measurements, examination findings, and test results |
+| Assessment | Diagnoses or clinical impressions explicitly stated by the clinician |
+| Plan | Explicitly documented treatments, medications, investigations, and follow-up |
+
+If a section has no supported information in the transcript, the formatter uses **Not mentioned**.
+
+The formatter is instructed not to infer missing diagnoses, measurements, medications, or treatment plans.
+
+## Medical Text Cleaning
+
+The medical text cleaner uses rule-based processing.
+
+Examples of abbreviation expansion:
+
+| Abbreviation | Expansion |
+|---|---|
+| BP | Blood pressure |
+| HR | Heart rate |
+| RR | Respiratory rate |
+| SOB | Shortness of breath |
+| HTN | Hypertension |
+| DM | Diabetes mellitus |
+| H/O | History of |
+| C/O | Complains of |
+
+Examples of spelling correction:
+
+| Input | Corrected Term |
+|---|---|
+| Hypertention | Hypertension |
+| Tachicardia | Tachycardia |
+| Diabates | Diabetes |
+| Pnuemonia | Pneumonia |
+
+These corrections are limited to predefined terms. Uncertain clinical terminology should be verified against the original recording.
 
 ## Evaluation Methodology
 
 The system uses **Word Error Rate (WER)** to measure transcription accuracy.
-
-WER measures the number of word-level substitutions, deletions, and insertions relative to the reference transcript.
 
 The formula is:
 
@@ -282,9 +339,11 @@ The project reports:
 1. **Raw WER:** Evaluates the original transcription output.
 2. **Normalized WER:** Evaluates text after normalization to account for selected formatting and textual variations.
 
-Raw WER is used as the primary acceptance metric.
+Raw WER is used as the primary transcription acceptance metric.
 
 ## Project Results
+
+### Week 1 – Transcription Evaluation
 
 The system was evaluated using 10 medical audio recordings.
 
@@ -299,25 +358,44 @@ The system was evaluated using 10 medical audio recordings.
 
 **Result:** The achieved Raw WER of 6.19% is below the client acceptance threshold of 15%.
 
+### Week 3 – SOAP Processing
+
+The SOAP formatter was tested using 10 existing cleaned transcripts.
+
+| Metric | Result |
+|---|---:|
+| Total Transcripts | 10 |
+| Successful SOAP Generations | 10 |
+| Failed SOAP Generations | 0 |
+| SOAP Output Format | Subjective, Objective, Assessment, Plan |
+
+All 10 transcripts were successfully processed by the SOAP formatter.
+
+This result measures successful processing, not independent clinical accuracy. Generated notes still require review against the original audio.
+
 ## Limitations
 
 - Transcription accuracy depends on audio quality, pronunciation, recording conditions, and medical vocabulary.
 - Whisper may misrecognize specialized medical terms, abbreviations, numbers, and measurement units.
-- The medical text cleaner performs rule-based abbreviation expansion; it does not independently validate clinical information.
-- Generated transcripts should be reviewed by a qualified person before being used in clinical workflows.
+- The medical cleaner only corrects predefined terms and does not independently validate clinical information.
+- LLM-generated SOAP notes may contain classification or formatting errors despite strict prompting.
+- Unclear or incomplete audio may result in incomplete documentation.
+- Groq-based SOAP generation requires internet connectivity and an API key.
 - WER measures textual differences and does not independently establish medical correctness.
+- Generated transcripts and SOAP notes should be reviewed by qualified clinical personnel before use in clinical workflows.
 
 ## Future Improvements
 
 - Improve medical terminology recognition using domain-specific vocabulary.
-- Introduce more advanced medical text normalization.
-- Add confidence-based transcription review.
-- Evaluate additional Whisper model configurations.
+- Introduce confidence-based medical spelling correction.
+- Add automated SOAP quality evaluation.
+- Improve clinical entity extraction and section classification.
+- Add human review and correction functionality.
 - Develop a user-friendly interface for uploading and reviewing recordings.
-- Explore speaker diarization and structured clinical note generation.
+- Explore speaker diarization and structured clinical documentation.
 
 ## Acknowledgements
 
 Developed as part of the AI/ML internship at **Cynaris Solutions**, for the HealthFirst Diagnostics client project.
 
-**Project Focus:** Medical Speech Recognition, Audio Transcription, Natural Language Processing, and Model Evaluation.
+**Project Focus:** Medical Speech Recognition, Audio Transcription, Medical NLP, Medical Terminology Cleaning, SOAP Note Generation, and Model Evaluation.
