@@ -1,0 +1,5 @@
+- The dataset contains 891 passenger records and 12 columns.
+- The target variable Survived contains 549 non-survivors and 342 survivors.
+- Age has 177 missing values (approximately 19.87%).
+- Cabin has 687 missing values (approximately 77.10%).
+- Embarked has 2 missing values (approximately 0.22%).
