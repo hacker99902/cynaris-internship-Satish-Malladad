@@ -1,0 +1,11 @@
+transcript,status,soap_file,error
+aiml_medical_audio_01_cleaned.txt,SUCCESS,outputs/soap_notes/aiml_medical_audio_01_soap.txt,
+aiml_medical_audio_02_cleaned.txt,SUCCESS,outputs/soap_notes/aiml_medical_audio_02_soap.txt,
+aiml_medical_audio_03_cleaned.txt,SUCCESS,outputs/soap_notes/aiml_medical_audio_03_soap.txt,
+aiml_medical_audio_04_cleaned.txt,SUCCESS,outputs/soap_notes/aiml_medical_audio_04_soap.txt,
+aiml_medical_audio_05_cleaned.txt,SUCCESS,outputs/soap_notes/aiml_medical_audio_05_soap.txt,
+aiml_medical_audio_06_cleaned.txt,SUCCESS,outputs/soap_notes/aiml_medical_audio_06_soap.txt,
+aiml_medical_audio_07_cleaned.txt,SUCCESS,outputs/soap_notes/aiml_medical_audio_07_soap.txt,
+aiml_medical_audio_08_cleaned.txt,SUCCESS,outputs/soap_notes/aiml_medical_audio_08_soap.txt,
+aiml_medical_audio_09_cleaned.txt,SUCCESS,outputs/soap_notes/aiml_medical_audio_09_soap.txt,
+aiml_medical_audio_10_cleaned.txt,SUCCESS,outputs/soap_notes/aiml_medical_audio_10_soap.txt,
