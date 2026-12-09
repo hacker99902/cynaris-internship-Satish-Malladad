@@ -1,21 +1,18 @@
-
 import re
 import jiwer
-
 
 class WEREvaluator:
 
     def normalize(self, text):
         text = text.lower()
 
-        # Normalize common number and unit formatting
+        # Normalize specific number formats found in the recordings
         replacements = {
-            "4-5-year-old": "forty five year old",
-            "forty-five-year-old": "forty five year old",
             "type 2": "type two",
+            "7.4": "seven point four",
+            "1 month": "one month",
             "140": "one hundred forty",
             "90": "ninety",
-            "mm": "millimeters",
             "96": "ninety six",
             "22": "twenty two",
             "94%": "ninety four percent",
@@ -23,12 +20,25 @@ class WEREvaluator:
 
         for old, new in replacements.items():
             text = re.sub(
-                rf"\b{re.escape(old)}\b",
+                rf"(?<!\w){re.escape(old)}(?!\w)",
                 new,
                 text
             )
 
-        # Remove punctuation and normalize whitespace
+        # Normalize spoken acronym spelling
+        text = re.sub(r"\bb\s+n\s+p\b", "bnp", text)
+
+        # Normalize British and American spelling variants
+        spelling_variants = {
+            "decilitre": "deciliter",
+            "millilitre": "milliliter",
+            "litre": "liter",
+        }
+
+        for old, new in spelling_variants.items():
+            text = re.sub(rf"\b{old}\b", new, text)
+
+        # Normalize punctuation and whitespace
         text = re.sub(r"[^\w\s]", " ", text)
         text = re.sub(r"\s+", " ", text)
 
@@ -41,8 +51,10 @@ class WEREvaluator:
         if not hypothesis.strip():
             raise ValueError("Hypothesis transcript cannot be empty.")
 
+        # Raw WER: original text without normalization
         raw_result = jiwer.process_words(reference, hypothesis)
 
+        # Normalized WER: compare standardized text
         normalized_reference = self.normalize(reference)
         normalized_hypothesis = self.normalize(hypothesis)
 
@@ -54,6 +66,7 @@ class WEREvaluator:
         return {
             "raw_wer": raw_result.wer * 100,
             "normalized_wer": normalized_result.wer * 100,
+
             "raw_substitutions": raw_result.substitutions,
             "raw_deletions": raw_result.deletions,
             "raw_insertions": raw_result.insertions,
@@ -61,5 +74,14 @@ class WEREvaluator:
                 raw_result.hits
                 + raw_result.substitutions
                 + raw_result.deletions
+            ),
+
+            "normalized_substitutions": normalized_result.substitutions,
+            "normalized_deletions": normalized_result.deletions,
+            "normalized_insertions": normalized_result.insertions,
+            "normalized_reference_words": (
+                normalized_result.hits
+                + normalized_result.substitutions
+                + normalized_result.deletions
             )
         }

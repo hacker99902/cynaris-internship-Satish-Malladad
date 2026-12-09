@@ -1,9 +1,6 @@
-
 import csv
 from pathlib import Path
-
 from src.evaluation import WEREvaluator
-
 
 def evaluate_batch(
     reference_dir="data/reference_transcripts/generated_spoken",
@@ -87,13 +84,21 @@ def evaluate_batch(
         if total_reference_words else 0
     )
 
-    # Calculate reference-word-weighted Normalized WER
+    # Calculate corpus-level Normalized WER
+    total_normalized_reference_words = sum(
+        row["normalized_reference_words"] for row in results
+    )
+
+    total_normalized_errors = sum(
+        row["normalized_substitutions"]
+        + row["normalized_deletions"]
+        + row["normalized_insertions"]
+        for row in results
+    )
+
     overall_normalized_wer = (
-        sum(
-            row["normalized_wer"] * row["reference_words"]
-            for row in results
-        ) / total_reference_words
-        if total_reference_words else 0
+        total_normalized_errors / total_normalized_reference_words * 100
+        if total_normalized_reference_words else 0
     )
 
     # Display results
