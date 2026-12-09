@@ -1,0 +1,17 @@
+,missing_values
+PassengerId,0
+Survived,0
+Pclass,0
+Sex,0
+Age,0
+Fare,0
+SibSp,0
+Parch,0
+Embarked,6
+Name,0
+BookingDate,0
+FamilySize,0
+Fare_log,0
+AgeGroup,0
+BookingMonth,0
+BookingDayOfWeek,0
