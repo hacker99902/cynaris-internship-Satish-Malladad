@@ -1,0 +1,6 @@
+Feature,F_Score
+categorical__Title_Mr,317.0167628834524
+categorical__Sex_female,306.5932488951883
+categorical__Sex_male,306.59324889518797
+categorical__Deck_Unknown,99.46221904563212
+ordinal__PclassLevel,97.8358534806118
