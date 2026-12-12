@@ -1,0 +1,5 @@
+search,best_cv_accuracy,best_parameters
+SVM GridSearch,0.9780219780219781,"{'classifier__C': 0.1, 'classifier__gamma': 'scale', 'classifier__kernel': 'linear'}"
+SVM RandomizedSearch,0.9780219780219781,"{'classifier__kernel': 'linear', 'classifier__gamma': 'auto', 'classifier__C': 0.1}"
+KNN GridSearch,0.9714285714285715,"{'classifier__n_neighbors': 7, 'classifier__p': 2, 'classifier__weights': 'uniform'}"
+KNN RandomizedSearch,0.9714285714285715,"{'classifier__weights': 'distance', 'classifier__p': 2, 'classifier__n_neighbors': 7}"
