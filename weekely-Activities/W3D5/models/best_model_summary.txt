@@ -1,0 +1,1 @@
+Selected search: SVM GridSearch\nBest CV accuracy: 0.978022\nTest accuracy: 0.982456\nBest parameters: {'classifier__C': 0.1, 'classifier__gamma': 'scale', 'classifier__kernel': 'linear'}\n
