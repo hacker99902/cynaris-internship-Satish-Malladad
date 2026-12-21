@@ -373,6 +373,26 @@ All 10 transcripts were successfully processed by the SOAP formatter.
 
 This result measures successful processing, not independent clinical accuracy. Generated notes still require review against the original audio.
 
+### Week 4 – SOAP Note Formatter Development
+
+- **SOAP Note Generation:** Implemented an LLM-powered SOAP note formatter using Groq and LangChain.
+- **Structured Clinical Documentation:** Converts cleaned medical transcripts into four sections: Subjective, Objective, Assessment, and Plan.
+- **Prompt Engineering:** Designed instructions to preserve information from the original transcript.
+- **Hallucination Prevention:** Instructed the model not to invent diagnoses, medications, measurements, or treatment plans.
+- **Missing Information Handling:** Uses "Not mentioned" when information for a SOAP section is not available.
+- **Batch SOAP Generation:** Implemented processing of multiple cleaned transcripts.
+- **Output Management:** Saves generated SOAP notes separately from raw and cleaned transcripts.
+
+### Week 5 – Testing and Integration
+
+- **Unit Testing:** Created automated tests for medical text cleaning and SOAP formatter functionality.
+- **Pipeline Integration Testing:** Tested the integration of transcription, medical cleaning, and SOAP generation using mocked services.
+- **Regression Testing:** Successfully passed all 15 automated tests.
+- **End-to-End Testing:** Verified the complete pipeline using a real medical audio recording.
+- **Output Verification:** Confirmed successful generation and saving of raw transcripts, cleaned transcripts, and SOAP notes.
+- **Batch Processing Verification:** Successfully generated SOAP notes for all 10 medical transcripts with zero processing failures.
+- **Error Handling:** Tested invalid inputs, empty transcripts, and missing audio files.
+
 ## Limitations
 
 - Transcription accuracy depends on audio quality, pronunciation, recording conditions, and medical vocabulary.
