@@ -14,7 +14,7 @@ The objective is to develop a medical audio documentation pipeline that:
 - Expands commonly used medical abbreviations.
 - Corrects selected medical spelling errors.
 - Converts cleaned transcripts into structured SOAP notes using an LLM.
-- Evaluates transcription accuracy against verified reference transcripts.
+- Evaluates transcription accuracy against supplied spoken reference transcripts.
 - Provides a command-line interface for processing audio recordings.
 
 ## 2. Key Features
@@ -56,6 +56,16 @@ The objective is to develop a medical audio documentation pipeline that:
 - Real audio end-to-end pipeline verification.
 - Batch SOAP generation verification for 10 recordings.
 - Input validation and error-handling tests.
+
+
+### Week 6 – Neutral-Prompt Transcription Evaluation
+
+- Re-ran batch transcription for 10 recordings using the Whisper `small.en` model.
+- Used a neutral medical prompt without recording-specific clinical details.
+- Added strict batch evaluation with per-recording and corpus-level raw and normalized WER.
+- Saved experiment-specific CSV results and JSON metadata.
+- Preserved raw transcription outputs for reproducible evaluation.
+- Achieved a raw corpus WER of 7.49% on the 10-recording development dataset.
 
 ## 3. Technology Stack
 
@@ -357,9 +367,9 @@ These corrections are limited to predefined terms. The cleaner is not a general 
 
 ### 10.1 Evaluation Dataset
 
-The evaluation used 10 medical audio recordings and their corresponding verified spoken reference transcripts.
+The Week 6 evaluation used 10 medical audio recordings and their corresponding generated spoken reference transcripts.
 
-The reference transcripts were checked against the spoken audio. The evaluation CSV contains per-recording error counts and WER values.
+The spoken references were generated from the supplied clinical reference data. They have not been independently human-verified against every audio recording; this is a limitation when interpreting the WER results. The evaluation report contains per-recording error counts and WER values.
 
 These results describe the evaluated recordings. A separate independently reserved held-out test set has not been established or documented, so the results should not be interpreted as independent held-out test performance.
 
@@ -471,6 +481,86 @@ However, the results also show limitations:
 - Normalization can reduce measured WER without necessarily improving the underlying audio recognition.
 
 The results demonstrate performance on the evaluated dataset only. They do not establish generalization to all speakers, accents, recording devices, or clinical environments.
+
+
+### 11.4 Week 6 – Neutral-Prompt Evaluation
+
+Week 6 introduced a separate evaluation run using the Whisper `small.en` model and a neutral medical prompt. The prompt did not include recording-specific clinical details.
+
+**Experiment settings**
+
+| Setting | Value |
+|---|---|
+| Whisper Model | `small.en` |
+| Language | English |
+| Prompt Strategy | Neutral medical prompt |
+| Temperature | 0 |
+| Condition on Previous Text | False |
+| Dataset Label | `client-pack-v1` |
+| Recordings Evaluated | 10 |
+| Primary Metric | Raw Corpus WER |
+| Supplementary Metric | Normalized Corpus WER |
+
+**Overall Week 6 results**
+
+| Metric | Result |
+|---|---:|
+| Recordings Evaluated | 10 |
+| Raw Corpus WER | **7.49%** |
+| Normalized Corpus WER | **4.19%** |
+| Acceptance Target | Below 15% |
+| Corpus-Level Raw WER Target | **Met** |
+
+The raw corpus WER of 7.49% is below the 15% corpus-level target on this development dataset. Normalized WER is supplementary and does not replace raw WER.
+
+**Per-recording results**
+
+| Recording | Raw WER | Normalized WER |
+|---|---:|---:|
+| Audio 01 | 6.67% | 11.76% |
+| Audio 02 | 20.00% | 6.06% |
+| Audio 03 | 6.45% | 2.86% |
+| Audio 04 | 5.88% | 2.78% |
+| Audio 05 | 12.90% | 3.03% |
+| Audio 06 | 6.90% | 6.45% |
+| Audio 07 | 3.45% | 0.00% |
+| Audio 08 | 6.67% | 6.25% |
+| Audio 09 | 6.25% | 2.94% |
+| Audio 10 | 0.00% | 0.00% |
+
+Recording 02 has a raw WER of 20.00%, which is above the 15% individual-recording threshold. Therefore, the result meets the target at the **aggregate corpus level**, not for every individual recording.
+
+**Reproducing the evaluation**
+
+```bash
+python -m src.batch_evaluation --model small.en --prompt neutral_medical --dataset-version client-pack-v1 --expected-count 10
+```
+
+**Evidence location**
+
+```text
+outputs/week6/neutral_prompt_20261221T170500Z_eb39f5/
+├── experiment_metadata.json
+└── wer_results.csv
+```
+
+Raw and cleaned transcription outputs are stored in:
+
+```text
+outputs/week6/neutral_prompt_transcripts/
+```
+
+**Acceptance assessment and limitations**
+
+- The corpus-level raw WER target of below 15% was met on this 10-recording development dataset.
+- Recording 02 remains above 15% raw WER at the individual level.
+- The dataset is not an independently reserved held-out test set.
+- The generated spoken references have not been independently human-verified against every recording.
+- WER measures textual differences and does not establish clinical accuracy.
+- Raw transcripts were retained; they were not manually edited to improve the evaluation score.
+- Normalized WER is a supplementary diagnostic measure and must not be used to conceal raw transcription errors.
+
+The Week 6 result is evidence for this evaluation run only. It does not establish performance on unseen speakers, accents, recording devices, or clinical environments.
 
 ## 12. SOAP Generation and Testing Results
 

@@ -1,42 +1,90 @@
+
+import argparse
 import csv
+import hashlib
+import json
+import platform
+import uuid
+from datetime import datetime, timezone
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
+
+import torch
+
 from src.evaluation import WEREvaluator
 
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def package_version(name):
+    try:
+        return version(name)
+    except PackageNotFoundError:
+        return "not installed"
+
+
+def find_audio(audio_dir, stem):
+    extensions = [
+        ".wav", ".mp3", ".m4a", ".flac",
+        ".ogg", ".mpeg", ".mpga", ".webm"
+    ]
+
+    for extension in extensions:
+        candidate = audio_dir / f"{stem}{extension}"
+        if candidate.is_file():
+            return candidate
+
+    raise FileNotFoundError(f"Audio not found for: {stem}")
+
+
 def evaluate_batch(
-    reference_dir="data/reference_transcripts/generated_spoken",
-    output_file="outputs/evaluation_spoken_only.csv",
-    hypothesis_dir="outputs/transcripts",
-    transcript_suffix="_raw"
+    reference_dir,
+    hypothesis_dir,
+    audio_dir,
+    expected_count,
+    model_name,
+    dataset_version,
+    prompt_strategy
 ):
     reference_dir = Path(reference_dir)
     hypothesis_dir = Path(hypothesis_dir)
-    output_file = Path(output_file)
+    audio_dir = Path(audio_dir)
 
-    if not reference_dir.is_dir():
-        raise FileNotFoundError(
-            f"Reference directory not found: {reference_dir}"
-        )
+    for directory in (reference_dir, hypothesis_dir, audio_dir):
+        if not directory.is_dir():
+            raise FileNotFoundError(
+                f"Directory not found: {directory}"
+            )
 
-    if not hypothesis_dir.is_dir():
-        raise FileNotFoundError(
-            f"Hypothesis directory not found: {hypothesis_dir}"
+    references = sorted(reference_dir.glob("*.txt"))
+
+    if len(references) != expected_count:
+        raise ValueError(
+            f"Expected {expected_count} references, "
+            f"found {len(references)}."
         )
 
     evaluator = WEREvaluator()
     results = []
+    file_evidence = []
 
-    reference_files = sorted(reference_dir.glob("*.txt"))
+    for reference_file in references:
+        stem = reference_file.stem
 
-    for reference_file in reference_files:
-
-        hypothesis_file = (
-            hypothesis_dir /
-            f"{reference_file.stem}{transcript_suffix}.txt"
-        )
+        hypothesis_file = hypothesis_dir / f"{stem}_raw.txt"
 
         if not hypothesis_file.is_file():
-            print(f"Missing hypothesis: {hypothesis_file.name}")
-            continue
+            raise FileNotFoundError(
+                f"Missing hypothesis: {hypothesis_file}"
+            )
+
+        audio_file = find_audio(audio_dir, stem)
 
         reference = reference_file.read_text(encoding="utf-8")
         hypothesis = hypothesis_file.read_text(encoding="utf-8")
@@ -48,17 +96,55 @@ def evaluate_batch(
             **metrics
         })
 
-    if not results:
-        print("No matching transcript pairs found.")
-        return
+        file_evidence.append({
+            "file": reference_file.name,
+            "audio_sha256": sha256_file(audio_file),
+            "reference_sha256": sha256_file(reference_file),
+            "hypothesis_sha256": sha256_file(hypothesis_file)
+        })
 
-    # Save individual file evaluation results
-    output_file.parent.mkdir(parents=True, exist_ok=True)
+    # Corpus-level raw WER
+    raw_words = sum(r["reference_words"] for r in results)
+    raw_errors = sum(
+        r["raw_substitutions"]
+        + r["raw_deletions"]
+        + r["raw_insertions"]
+        for r in results
+    )
 
-    with output_file.open(
-        "w",
-        newline="",
-        encoding="utf-8"
+    corpus_raw_wer = raw_errors / raw_words * 100
+
+    # Corpus-level normalized WER
+    normalized_words = sum(
+        r["normalized_reference_words"] for r in results
+    )
+    normalized_errors = sum(
+        r["normalized_substitutions"]
+        + r["normalized_deletions"]
+        + r["normalized_insertions"]
+        for r in results
+    )
+
+    corpus_normalized_wer = (
+        normalized_errors / normalized_words * 100
+        if normalized_words else 0
+    )
+
+    # Unique experiment directory prevents overwriting.
+    experiment_id = (
+        "neutral_prompt_"
+        + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        + "_"
+        + uuid.uuid4().hex[:6]
+    )
+
+    output_dir = Path("outputs/week6") / experiment_id
+    output_dir.mkdir(parents=True, exist_ok=False)
+
+    csv_path = output_dir / "wer_results.csv"
+
+    with csv_path.open(
+        "w", newline="", encoding="utf-8"
     ) as file:
         writer = csv.DictWriter(
             file,
@@ -67,48 +153,99 @@ def evaluate_batch(
         writer.writeheader()
         writer.writerows(results)
 
-    # Calculate corpus-level Raw WER
-    total_reference_words = sum(
-        row["reference_words"] for row in results
+    metadata = {
+        "experiment_id": experiment_id,
+        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "dataset_version": dataset_version,
+        "dataset_status": "development_dataset",
+        "independent_held_out_test_set": False,
+        "expected_recordings": expected_count,
+        "evaluated_recordings": len(results),
+        "model": model_name,
+        "prompt_strategy": prompt_strategy,
+        "primary_metric": "raw_corpus_WER",
+        "corpus_raw_wer_percent": round(corpus_raw_wer, 4),
+        "corpus_normalized_wer_percent": round(
+            corpus_normalized_wer, 4
+        ),
+        "acceptance_threshold_percent": 15,
+        "corpus_target_met": corpus_raw_wer < 15,
+        "python_version": platform.python_version(),
+        "jiwer_version": package_version("jiwer"),
+        "whisper_version": package_version("openai-whisper"),
+        "pytorch_version": torch.__version__,
+        "cuda_available": torch.cuda.is_available(),
+        "cuda_version": torch.version.cuda,
+        "gpu_name": (
+            torch.cuda.get_device_name(0)
+            if torch.cuda.is_available()
+            else None
+        ),
+        "limitations": [
+            "This is a development dataset, not an independent held-out test set.",
+            "Reference transcripts require human verification against audio.",
+            "Raw WER is the primary metric; normalized WER is supplementary.",
+            "A corpus score below 15 percent does not mean every recording is below 15 percent."
+        ],
+        "file_evidence": file_evidence,
+        "individual_results": results
+    }
+
+    json_path = output_dir / "experiment_metadata.json"
+
+    json_path.write_text(
+        json.dumps(metadata, indent=4),
+        encoding="utf-8"
     )
 
-    total_errors = sum(
-        row["raw_substitutions"]
-        + row["raw_deletions"]
-        + row["raw_insertions"]
-        for row in results
-    )
-
-    overall_raw_wer = (
-        total_errors / total_reference_words * 100
-        if total_reference_words else 0
-    )
-
-    # Calculate corpus-level Normalized WER
-    total_normalized_reference_words = sum(
-        row["normalized_reference_words"] for row in results
-    )
-
-    total_normalized_errors = sum(
-        row["normalized_substitutions"]
-        + row["normalized_deletions"]
-        + row["normalized_insertions"]
-        for row in results
-    )
-
-    overall_normalized_wer = (
-        total_normalized_errors / total_normalized_reference_words * 100
-        if total_normalized_reference_words else 0
-    )
-
-    # Display results
-    print("\n========== BATCH WER RESULTS ==========")
+    print("\n========== WEEK 6 WER RESULTS ==========")
     print(f"Files evaluated: {len(results)}")
-    print(f"Overall Raw WER: {overall_raw_wer:.2f}%")
-    print(f"Overall Normalized WER: {overall_normalized_wer:.2f}%")
-    print(f"Results saved to: {output_file}")
-    print("=======================================")
+
+    for row in results:
+        print(
+            f"{row['file']}: "
+            f"Raw WER = {row['raw_wer']:.2f}% | "
+            f"Normalized WER = {row['normalized_wer']:.2f}%"
+        )
+
+    print("----------------------------------------")
+    print(f"Corpus Raw WER: {corpus_raw_wer:.2f}%")
+    print(
+        f"Corpus Normalized WER: "
+        f"{corpus_normalized_wer:.2f}%"
+    )
+    print(f"Corpus target (<15%): {corpus_raw_wer < 15}")
+    print(f"CSV report: {csv_path}")
+    print(f"JSON metadata: {json_path}")
+    print("========================================")
 
 
 if __name__ == "__main__":
-    evaluate_batch()
+    parser = argparse.ArgumentParser(
+        description="HealthFirst Diagnostics Week 6 WER evaluation"
+    )
+
+    parser.add_argument(
+        "--model", default="small.en"
+    )
+    parser.add_argument(
+        "--dataset-version", default="client-pack-v1"
+    )
+    parser.add_argument(
+        "--prompt", default="neutral_medical"
+    )
+    parser.add_argument(
+        "--expected-count", type=int, default=10
+    )
+
+    args = parser.parse_args()
+
+    evaluate_batch(
+        reference_dir="data/reference_transcripts/generated_spoken",
+        hypothesis_dir="outputs/week6/neutral_prompt_transcripts",
+        audio_dir="data/audio",
+        expected_count=args.expected_count,
+        model_name=args.model,
+        dataset_version=args.dataset_version,
+        prompt_strategy=args.prompt
+    )
