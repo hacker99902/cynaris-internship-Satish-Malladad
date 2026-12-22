@@ -37,12 +37,3 @@ outputs/soap_notes/
 
 # Reference clinical datasets
 data/reference_transcripts/
-
-# Synthetic held-out audio (keep locally)
-data/heldout/audio/
-
-# Generated held-out transcripts and SOAP notes
-outputs/heldout/transcripts/
-outputs/heldout/soap_notes/
-outputs/heldout/batch_summary.csv
-outputs/batch_summary.csv
