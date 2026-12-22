@@ -660,3 +660,121 @@ The automated integration tests use mocked external services where appropriate. 
 Developed as part of the AI/ML internship at **Cynaris Solutions**, for the HealthFirst Diagnostics client project.
 
 **Project Focus:** Medical Speech Recognition, Audio Transcription, Medical NLP, Medical Terminology Cleaning, SOAP Note Generation, and Model Evaluation.
+
+
+## 16. Week 7 – Synthetic Held-Out Transcription Evaluation
+
+### 16.1 Objective
+
+A separate held-out evaluation workflow was added to assess transcription performance on audio recordings that were not used in the Week 6 development evaluation run.
+
+The workflow:
+- Processes held-out audio recordings using Whisper `small.en`.
+- Compares raw Whisper transcripts with their corresponding reference transcripts.
+- Calculates per-recording and corpus-level raw and normalized WER.
+- Records SHA-256 hashes for audio files, reference transcripts, and hypotheses.
+- Saves evaluation results in CSV format and experiment details in JSON.
+- Prefers MP3 audio when multiple supported formats with the same recording name are present.
+
+### 16.2 Run Held-Out Batch Transcription
+
+Place held-out audio files in `data/heldout/audio/` and their reference transcripts in `data/heldout/references/`.
+
+Run batch transcription:
+
+```bash
+python main.py --batch --audio-dir data/heldout/audio --model small.en --output-dir outputs/heldout
+```
+
+Run the held-out evaluation:
+
+```bash
+python -m src.heldout_evaluation --model small.en --expected-count 10
+```
+
+### 16.3 Held-Out Evaluation Results
+
+| Metric | Result |
+|---|---:|
+| Recordings Evaluated | 10 |
+| Raw Corpus WER | **20.09%** |
+| Normalized Corpus WER | **14.57%** |
+| Raw WER Acceptance Target | Below 15% |
+| Raw WER Target | **Not met** |
+
+The raw corpus WER of 20.09% is above the required threshold of 15%. The normalized WER of 14.57% is supplementary and does not change the raw-WER acceptance result.
+
+### 16.4 Development and Held-Out Results
+
+| Dataset | Recordings | Raw Corpus WER | Normalized Corpus WER |
+|---|---:|---:|---:|
+| Week 6 development evaluation | 10 | 7.49% | 4.19% |
+| Week 7 synthetic held-out evaluation | 10 | 20.09% | 14.57% |
+
+The difference shows that performance on the development dataset did not transfer at the same level to this held-out evaluation.
+
+### 16.5 Per-Recording Held-Out Results
+
+| Recording | Raw WER | Normalized WER |
+|---|---:|---:|
+| heldout_01 | 25.58% | 20.93% |
+| heldout_02 | 20.45% | 18.18% |
+| heldout_03 | 22.92% | 14.58% |
+| heldout_04 | 16.67% | 8.33% |
+| heldout_05 | 25.53% | 21.28% |
+| heldout_06 | 18.92% | 13.51% |
+| heldout_07 | 25.49% | 21.57% |
+| heldout_08 | 9.76% | 4.88% |
+| heldout_09 | 9.30% | 4.65% |
+| heldout_10 | 23.53% | 15.69% |
+| **Corpus WER** | **20.09%** | **14.57%** |
+
+### 16.6 Evaluation Artifacts
+
+The held-out evaluation creates:
+
+```text
+outputs/heldout/
+└── evaluation/
+    ├── heldout_wer_results.csv
+    └── heldout_experiment_metadata.json
+```
+
+The CSV contains per-recording WER results. The JSON records experiment configuration, environment details, dataset information, hashes, and evaluation limitations.
+
+Synthetic audio files and generated transcripts are excluded from version control through `.gitignore`. Reference transcripts and evaluation reports are maintained as evaluation evidence.
+
+### 16.7 Dataset Limitations and Interpretation
+
+The held-out audio files were generated using ElevenLabs text-to-speech from the reference texts. They are synthetic speech samples, not independently recorded real-world clinical audio.
+
+Therefore:
+- This is an additional controlled evaluation, not real-world clinical validation.
+- Synthetic speech may differ from clinical dictation in accent, pronunciation, speaking style, background noise, and recording conditions.
+- The results do not establish performance across real patients, clinicians, accents, or clinical environments.
+- The references were generated from text and should not be treated as independently clinician-verified ground truth.
+- WER measures textual differences; it does not establish clinical correctness or semantic safety.
+
+The raw WER target was not met on this synthetic held-out set. Further evaluation using independently recorded, appropriately consented, and clinically reviewed audio is needed before making claims about real-world performance.
+
+### 16.8 Latest Automated Test Status
+
+The latest regression test run completed with:
+
+```text
+18 passed
+```
+
+The test suite includes medical cleaner tests, SOAP formatter tests, pipeline integration tests, and held-out evaluation tests covering MP3 preference and missing-audio handling.
+
+## 17. Current Project Status
+
+- Local Whisper transcription and batch processing are implemented.
+- Medical terminology cleaning and SOAP note generation are integrated.
+- SOAP generation uses Groq and requires internet connectivity; consequently, the complete audio-to-SOAP workflow is not fully offline.
+- Development evaluation achieved 7.49% raw corpus WER.
+- Synthetic held-out evaluation achieved 20.09% raw corpus WER; the below-15% raw-WER target was not met on this dataset.
+- The latest automated regression suite completed with 18 passing tests.
+- Synthetic held-out results should not be represented as real-world clinical validation.
+
+**Responsible Use:** Generated transcripts and SOAP notes must be reviewed by qualified clinical personnel before use in patient care.
