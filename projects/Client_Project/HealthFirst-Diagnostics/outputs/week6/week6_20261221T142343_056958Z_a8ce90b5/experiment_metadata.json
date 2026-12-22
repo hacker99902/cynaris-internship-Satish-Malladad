@@ -1,0 +1,111 @@
+{
+    "experiment_id": "week6_20261221T142343_056958Z_a8ce90b5",
+    "timestamp_utc": "2026-12-21T14:23:43.056958+00:00",
+    "dataset_version": "client-pack-v1",
+    "files_evaluated": 10,
+    "evaluation": {
+        "primary_metric": "raw WER",
+        "raw_wer_percent": 7.1661,
+        "normalized_wer_percent": 4.1916,
+        "raw_substitutions": 17,
+        "raw_deletions": 2,
+        "raw_insertions": 3,
+        "raw_reference_words": 307,
+        "normalized_substitutions": 11,
+        "normalized_deletions": 2,
+        "normalized_insertions": 1,
+        "normalized_reference_words": 334
+    },
+    "configuration": {
+        "model_name": "unknown",
+        "prompt_strategy": "unknown",
+        "transcript_suffix": "_raw",
+        "expected_audio_count": 10,
+        "python_version": "3.12.3",
+        "jiwer_version": "4.0.0",
+        "whisper_version": "20250625"
+    },
+    "normalization_note": "Normalized WER uses the rules in src/evaluation.py. Raw WER is the primary metric.",
+    "dataset_manifest": [
+        {
+            "audio_file": "aiml_medical_audio_01.mp3",
+            "audio_sha256": "ba0fa6f5a3c57f40ec8137ef65b10beda9a38ae2f4b8fa3491a716b37508f9e6",
+            "reference_file": "aiml_medical_audio_01.txt",
+            "reference_sha256": "4a8bf792da150e05a6108e28cb41606cf2698498b50c2160177f99ef4e4797a2",
+            "hypothesis_file": "aiml_medical_audio_01_raw.txt",
+            "hypothesis_sha256": "e7828f931e4ee2194eb5e469c6ddc4a3336d3d8d7403bcb50b22bdb4c13b8016"
+        },
+        {
+            "audio_file": "aiml_medical_audio_02.mp3",
+            "audio_sha256": "4bcbfbdcdbc4b78292db8b23871bd2adcdd4d1a6c7869b9b6b53a2091e59d8fb",
+            "reference_file": "aiml_medical_audio_02.txt",
+            "reference_sha256": "27c755f6ade09f4ef72810475aafd546beb2eff39eb234d52df75ce6f9bbab91",
+            "hypothesis_file": "aiml_medical_audio_02_raw.txt",
+            "hypothesis_sha256": "d99cf7a320720f5b8ab29f645ca72287766f045672bcc2601f93a2b3d62f938e"
+        },
+        {
+            "audio_file": "aiml_medical_audio_03.mp3",
+            "audio_sha256": "1400e3219dfe28c52bd774c248a1bc473b31311c17543983c31cff41a7dadfc8",
+            "reference_file": "aiml_medical_audio_03.txt",
+            "reference_sha256": "10c781a377d5bd78d32f3192a1feae9c5de71c5bde02b5c7c3e338e3c528acd9",
+            "hypothesis_file": "aiml_medical_audio_03_raw.txt",
+            "hypothesis_sha256": "3eea4e6b5860cf4e88a577ba76cd2cfa3fe18e38022ab407765f79de247b5157"
+        },
+        {
+            "audio_file": "aiml_medical_audio_04.mp3",
+            "audio_sha256": "e02af529275bc6638801eeac0e8e8b987f6e8f78a17f2c7613a4dc74f4ceb25e",
+            "reference_file": "aiml_medical_audio_04.txt",
+            "reference_sha256": "54917a4a7a920c551d99ee8517114e4678e6e615b9e1a3f051629614c28dfadb",
+            "hypothesis_file": "aiml_medical_audio_04_raw.txt",
+            "hypothesis_sha256": "7c686d8ad338fa6525b7631c6cfd3d883de4b24f9b7a6e2db5b9dd98f0399204"
+        },
+        {
+            "audio_file": "aiml_medical_audio_05.mp3",
+            "audio_sha256": "cd09a5409cc66159361822c49947ad77fa01ae19fb9c7d02085da3d681936fe1",
+            "reference_file": "aiml_medical_audio_05.txt",
+            "reference_sha256": "7041021a50eafdeb138ef21bb26d12f915f09c06a7ad5419ed319a1cb2216c4a",
+            "hypothesis_file": "aiml_medical_audio_05_raw.txt",
+            "hypothesis_sha256": "4f29422db2ec97d54b0b069cc1a5399771a9dac17384a0ccba9c17f5ee24b9e0"
+        },
+        {
+            "audio_file": "aiml_medical_audio_06.mp3",
+            "audio_sha256": "1da280dfb21fa618df719cc3bba476b2b247bd4884397ace0534914d6902311a",
+            "reference_file": "aiml_medical_audio_06.txt",
+            "reference_sha256": "9976e7f3676fab15fc24778836523c513463f46e121bfef1076f49428ae5c49f",
+            "hypothesis_file": "aiml_medical_audio_06_raw.txt",
+            "hypothesis_sha256": "69d4ed96c4b6bd451d508a0c88938a54a9d2298463e7cd54344de551c8c171eb"
+        },
+        {
+            "audio_file": "aiml_medical_audio_07.mp3",
+            "audio_sha256": "bcb0c33f29959bea3fdd3b573fa84e83a400ccf77fd532114681a5420c429f90",
+            "reference_file": "aiml_medical_audio_07.txt",
+            "reference_sha256": "b4a60d9fe1d92cb7944645629a0b0752e6d6bf589f76a782380bcc6acefd4533",
+            "hypothesis_file": "aiml_medical_audio_07_raw.txt",
+            "hypothesis_sha256": "b4a60d9fe1d92cb7944645629a0b0752e6d6bf589f76a782380bcc6acefd4533"
+        },
+        {
+            "audio_file": "aiml_medical_audio_08.mp3",
+            "audio_sha256": "fb6ddf415618ec50b48c36a3b7d6d40a9570d6c15fd860bda5fd72f2bcf6cc87",
+            "reference_file": "aiml_medical_audio_08.txt",
+            "reference_sha256": "abf31dc00e87bd0f3191ac69d524e65cd9e847fb595730a15654a9e38bb15bc8",
+            "hypothesis_file": "aiml_medical_audio_08_raw.txt",
+            "hypothesis_sha256": "088843ca832a6dd8edb0a558191efad8e5edcffd0a2972bd11c755f4488715ef"
+        },
+        {
+            "audio_file": "aiml_medical_audio_09.mp3",
+            "audio_sha256": "9f8963e00f8bd03c8543d624d24ce174f12858cac11e3a2bf12e5d122f999293",
+            "reference_file": "aiml_medical_audio_09.txt",
+            "reference_sha256": "8eaea0bfa116b7bb81282b543cf714aedbac82facaaaea43d23a7f7082ff2fe0",
+            "hypothesis_file": "aiml_medical_audio_09_raw.txt",
+            "hypothesis_sha256": "b4bd4d58c380a9de310a907f118465e3d70b24e4d6601688098d0f51b3bf1ce6"
+        },
+        {
+            "audio_file": "aiml_medical_audio_10.mp3",
+            "audio_sha256": "0cc12e6136575d03161911caa6dbd3dc158421373145db5d9cd5957e1692dd44",
+            "reference_file": "aiml_medical_audio_10.txt",
+            "reference_sha256": "b7bbcaeb8ab184841ad921d2d40b00f0f7e939d1f29656e2148588a28b418edf",
+            "hypothesis_file": "aiml_medical_audio_10_raw.txt",
+            "hypothesis_sha256": "bce2e949d8332d49457c92d3cdfade61d836984f8050591d59f2a224b54976c8"
+        }
+    ]
+}
