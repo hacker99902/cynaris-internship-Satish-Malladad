@@ -1,4 +1,3 @@
-
 import argparse
 import csv
 import hashlib
@@ -8,11 +7,8 @@ import uuid
 from datetime import datetime, timezone
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
-
 import torch
-
 from src.evaluation import WEREvaluator
-
 
 def sha256_file(path):
     digest = hashlib.sha256()
@@ -73,10 +69,10 @@ def evaluate_batch(
     evaluator = WEREvaluator()
     results = []
     file_evidence = []
+    individual_threshold = 15.0
 
     for reference_file in references:
         stem = reference_file.stem
-
         hypothesis_file = hypothesis_dir / f"{stem}_raw.txt"
 
         if not hypothesis_file.is_file():
@@ -91,9 +87,12 @@ def evaluate_batch(
 
         metrics = evaluator.evaluate(reference, hypothesis)
 
+        raw_wer = metrics["raw_wer"]
+
         results.append({
             "file": reference_file.name,
-            **metrics
+            **metrics,
+            "individual_target_met": raw_wer < individual_threshold
         })
 
         file_evidence.append({
@@ -112,7 +111,9 @@ def evaluate_batch(
         for r in results
     )
 
-    corpus_raw_wer = raw_errors / raw_words * 100
+    corpus_raw_wer = (
+        raw_errors / raw_words * 100 if raw_words else 0
+    )
 
     # Corpus-level normalized WER
     normalized_words = sum(
@@ -129,6 +130,12 @@ def evaluate_batch(
         normalized_errors / normalized_words * 100
         if normalized_words else 0
     )
+
+    passing = sum(
+        r["individual_target_met"] for r in results
+    )
+    failing = len(results) - passing
+    all_recordings_target_met = failing == 0
 
     # Unique experiment directory prevents overwriting.
     experiment_id = (
@@ -163,13 +170,19 @@ def evaluate_batch(
         "evaluated_recordings": len(results),
         "model": model_name,
         "prompt_strategy": prompt_strategy,
-        "primary_metric": "raw_corpus_WER",
+
+        "primary_metric": "individual_raw_WER",
+        "individual_recording_threshold_percent": individual_threshold,
+        "individual_recordings_passing": passing,
+        "individual_recordings_failing": failing,
+        "all_recordings_target_met": all_recordings_target_met,
+
         "corpus_raw_wer_percent": round(corpus_raw_wer, 4),
         "corpus_normalized_wer_percent": round(
             corpus_normalized_wer, 4
         ),
-        "acceptance_threshold_percent": 15,
-        "corpus_target_met": corpus_raw_wer < 15,
+        "corpus_target_met": corpus_raw_wer < individual_threshold,
+
         "python_version": platform.python_version(),
         "jiwer_version": package_version("jiwer"),
         "whisper_version": package_version("openai-whisper"),
@@ -181,12 +194,15 @@ def evaluate_batch(
             if torch.cuda.is_available()
             else None
         ),
+
         "limitations": [
             "This is a development dataset, not an independent held-out test set.",
             "Reference transcripts require human verification against audio.",
             "Raw WER is the primary metric; normalized WER is supplementary.",
-            "A corpus score below 15 percent does not mean every recording is below 15 percent."
+            "Acceptance requires every individual recording to have raw WER below 15 percent.",
+            "Corpus WER is supplementary and does not replace the individual recording requirement."
         ],
+
         "file_evidence": file_evidence,
         "individual_results": results
     }
@@ -202,19 +218,31 @@ def evaluate_batch(
     print(f"Files evaluated: {len(results)}")
 
     for row in results:
+        status = (
+            "PASS" if row["individual_target_met"] else "FAIL"
+        )
+
         print(
             f"{row['file']}: "
             f"Raw WER = {row['raw_wer']:.2f}% | "
-            f"Normalized WER = {row['normalized_wer']:.2f}%"
+            f"Normalized WER = {row['normalized_wer']:.2f}% | "
+            f"{status}"
         )
 
     print("----------------------------------------")
-    print(f"Corpus Raw WER: {corpus_raw_wer:.2f}%")
     print(
-        f"Corpus Normalized WER: "
-        f"{corpus_normalized_wer:.2f}%"
+        f"Individual recordings passing (<15%): "
+        f"{passing}/{len(results)}"
     )
-    print(f"Corpus target (<15%): {corpus_raw_wer < 15}")
+    print(
+        f"Individual recordings failing (>=15%): "
+        f"{failing}/{len(results)}"
+    )
+    print(f"All individual targets met: {all_recordings_target_met}")
+    print(f"Corpus Raw WER: {corpus_raw_wer:.2f}%")
+    print(f"Corpus Normalized WER: {corpus_normalized_wer:.2f}%")
+    print(f"Corpus target (<15%): {corpus_raw_wer < individual_threshold}")
+    print(f"Dataset status: development dataset")
     print(f"CSV report: {csv_path}")
     print(f"JSON metadata: {json_path}")
     print("========================================")
@@ -225,15 +253,11 @@ if __name__ == "__main__":
         description="HealthFirst Diagnostics Week 6 WER evaluation"
     )
 
-    parser.add_argument(
-        "--model", default="small.en"
-    )
+    parser.add_argument("--model", default="small.en")
     parser.add_argument(
         "--dataset-version", default="client-pack-v1"
     )
-    parser.add_argument(
-        "--prompt", default="neutral_medical"
-    )
+    parser.add_argument("--prompt", default="neutral_medical")
     parser.add_argument(
         "--expected-count", type=int, default=10
     )

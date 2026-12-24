@@ -16,14 +16,12 @@ class MedicalTranscriber:
             device=self.device
         )
 
-        # Neutral medical prompt.
-        # Does not contain recording-specific clinical details.
         self.medical_prompt = (
-            "Medical clinical dictation. "
-            "Transcribe the spoken words accurately. "
-            "Use standard medical terminology where appropriate. "
-            "Preserve the meaning of the spoken content. "
-            "Do not add information that was not spoken."
+            "Clinical dictation vocabulary: HbA1c, diabetes, "
+            "fasting glucose, milligrams, decilitre. "
+            "Write the spoken words faithfully. "
+            "Preserve number words as spoken. "
+            "Do not summarize, omit, or add content."
         )
 
     def transcribe(self, audio_path):
@@ -41,7 +39,11 @@ class MedicalTranscriber:
             fp16=(self.device == "cuda"),
             initial_prompt=self.medical_prompt,
             temperature=0,
-            condition_on_previous_text=False
+            beam_size=5,
+            condition_on_previous_text=False,
+            compression_ratio_threshold=2.4,
+            logprob_threshold=-1.0,
+            no_speech_threshold=0.6
         )
 
         return result["text"].strip()
