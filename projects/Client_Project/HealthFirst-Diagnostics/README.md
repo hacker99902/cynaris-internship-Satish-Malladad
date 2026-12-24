@@ -161,7 +161,8 @@ HealthFirst-Diagnostics/
 │   ├── batch_evaluation.py
 │   ├── batch_transcription.py
 │   ├── batch_soap_processing.py
-│   └── batch_soap_formatter.py
+│   ├── batch_soap_formatter.py
+│   └── evaluate_synthetic.py
 │
 ├── tests/
 │   ├── conftest.py
@@ -322,6 +323,34 @@ python main.py data/audio/aiml_medical_audio_01.mp3 --model base
 
 This executes the individual audio-to-SOAP pipeline and saves the
 generated outputs.
+
+### 7.7 Run the Command-Line Interface
+
+Display available options:
+
+```bash
+python main.py --help
+```
+
+Process one recording:
+
+```bash
+python main.py data/audio/aiml_medical_audio_01.mp3 --model small
+```
+
+The verified single-recording execution completed transcription, medical terminology cleaning, SOAP generation, and output saving.
+
+Batch-process the additional synthetic recordings:
+
+```bash
+python main.py --batch \\
+  --audio-dir data/held_out_synthetic/audio \\
+  --model small \\
+  --output-dir outputs/held_out_synthetic
+```
+
+The verified batch execution processed 10 recordings successfully, with 0 failures.
+
 
 ## 8. System Workflow
 
@@ -665,6 +694,77 @@ These results describe performance on the 10 supplied development
 recordings only. They do not establish performance on unseen speakers,
 accents, recording devices, or clinical environments.
 
+
+
+### 11.5 Additional Synthetic Audio Evaluation
+
+An additional evaluation was conducted using 10 medical dictation audio recordings generated with ElevenLabs. Each audio file was compared with its corresponding reference transcript.
+
+This evaluation is separate from the Week 6 client-provided development dataset.
+
+**Evaluation configuration**
+
+| Setting | Value |
+|---|---|
+| Audio recordings | 10 |
+| Audio source | ElevenLabs-generated synthetic speech |
+| Whisper model | `small` |
+| Primary metric | Individual raw WER |
+| Acceptance threshold | Below 15% |
+
+**Per-recording results**
+
+| Recording | Raw WER | Result |
+|---|---:|---|
+| heldout_01 | 2.99% | PASS |
+| heldout_02 | 8.06% | PASS |
+| heldout_03 | 10.17% | PASS |
+| heldout_04 | 5.00% | PASS |
+| heldout_05 | 9.26% | PASS |
+| heldout_06 | 12.28% | PASS |
+| heldout_07 | 10.00% | PASS |
+| heldout_08 | 9.84% | PASS |
+| heldout_09 | 8.47% | PASS |
+| heldout_10 | 6.45% | PASS |
+
+**Overall synthetic evaluation results**
+
+| Metric | Result |
+|---|---:|
+| Recordings evaluated | 10 |
+| Individual recordings passing | 10/10 |
+| Individual recordings failing | 0 |
+| Corpus raw WER | 8.12% |
+| Individual raw WER target | Below 15% |
+| Synthetic evaluation result | All individual targets met |
+
+All 10 synthetic recordings achieved an individual raw WER below 15%.
+
+**Reproducing the synthetic evaluation**
+
+```bash
+python -m src.evaluate_synthetic
+```
+
+**Evidence files**
+
+```text
+src/evaluate_synthetic.py
+outputs/held_out_synthetic/
+├── synthetic_wer_results.csv
+├── synthetic_evaluation_metadata.json
+├── transcripts/
+└── soap_notes/
+```
+
+**Dataset classification and limitations**
+
+The 10 additional recordings were generated synthetically using ElevenLabs from prepared medical dictation scripts. They are separate from the client-provided development recordings, but they are not independently collected real-world clinical recordings.
+
+These results provide supplementary evidence of transcription performance on generated speech. They must not be represented as independent clinical validation or as a genuine independent real-world held-out test set. Evaluation on a separately collected and independently verified clinical test dataset remains necessary.
+
+WER measures textual differences and does not establish medical correctness.
+
 ## 12. SOAP Generation and Testing Results
 
 ### 12.1 SOAP Batch Processing
@@ -737,8 +837,11 @@ Whisper or Groq outputs.
     transcripts.
 -   Performance on the evaluated recordings does not guarantee
     equivalent performance on unseen clinical recordings.
--   The 10-recording evaluation does not constitute a documented
-    independent held-out test.
+-   The Week 6 client-provided 10-recording evaluation is a development
+    dataset, not a documented independent held-out test.
+-   The additional 10-recording ElevenLabs evaluation uses synthetic
+    speech and does not replace an independently collected real-world
+    clinical held-out test dataset.
 
 ### Medical Cleaning Limitations
 
