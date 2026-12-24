@@ -36,7 +36,7 @@ class MedicalTranscriptionPipeline:
         print("\n[2/4] Cleaning medical terminology...")
         cleaned_transcript = self.cleaner.clean(raw_transcript)
 
-        print("\n[3/4] Generating SOAP note using Groq...")
+        print("\n[3/4] Generating SOAP note using offline formatter...")
         soap_note = self.soap_formatter.format_note(cleaned_transcript)
 
         print("\n[4/4] Saving outputs...")
