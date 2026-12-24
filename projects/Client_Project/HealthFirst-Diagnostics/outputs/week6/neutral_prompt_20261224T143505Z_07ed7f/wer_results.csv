@@ -1,0 +1,11 @@
+file,raw_wer,normalized_wer,raw_substitutions,raw_deletions,raw_insertions,reference_words,normalized_substitutions,normalized_deletions,normalized_insertions,normalized_reference_words,individual_target_met
+aiml_medical_audio_01.txt,6.666666666666667,11.76470588235294,2,0,0,30,2,2,0,34,True
+aiml_medical_audio_02.txt,10.0,0.0,1,2,0,30,0,0,0,33,True
+aiml_medical_audio_03.txt,6.451612903225806,2.857142857142857,2,0,0,31,1,0,0,35,True
+aiml_medical_audio_04.txt,13.513513513513514,10.256410256410255,2,3,0,37,1,3,0,39,True
+aiml_medical_audio_05.txt,9.67741935483871,0.0,3,0,0,31,0,0,0,33,True
+aiml_medical_audio_06.txt,12.903225806451612,12.121212121212121,2,2,0,31,2,2,0,33,True
+aiml_medical_audio_07.txt,7.4074074074074066,6.896551724137931,0,0,2,27,0,0,2,29,True
+aiml_medical_audio_08.txt,6.666666666666667,6.25,2,0,0,30,2,0,0,32,True
+aiml_medical_audio_09.txt,3.225806451612903,3.0303030303030303,0,0,1,31,0,0,1,33,True
+aiml_medical_audio_10.txt,0.0,0.0,0,0,0,31,0,0,0,35,True
