@@ -2,7 +2,7 @@
     "evaluation_type": "synthetic_audio_evaluation",
     "dataset_status": "synthetic_evaluation",
     "audio_source": "ElevenLabs-generated synthetic speech",
-    "created_at_utc": "2026-12-24T15:19:34.062267+00:00",
+    "created_at_utc": "2026-12-24T15:41:06.582618+00:00",
     "model": "small",
     "recordings_evaluated": 10,
     "individual_threshold_percent": 15.0,
