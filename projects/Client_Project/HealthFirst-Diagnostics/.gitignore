@@ -34,6 +34,7 @@ data/datasets/
 # Generated clinical transcripts and SOAP notes
 outputs/transcripts/
 outputs/soap_notes/
+outputs/week6/
 
 # Reference clinical datasets
 data/reference_transcripts/

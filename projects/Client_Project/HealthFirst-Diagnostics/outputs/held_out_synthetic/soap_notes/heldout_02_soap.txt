@@ -1,0 +1,15 @@
+SUBJECTIVE:
+- 30-year-old female
+- Fever, sore throat, and dry cough for three days
+
+OBJECTIVE:
+- Temperature: 38.2 degrees Celsius
+- Heart rate: 98 beats per minute
+- Oxygen saturation: 97% on room air
+- Examination: mild throat inflammation, no respiratory distress
+
+ASSESSMENT:
+- Acute upper respiratory tract infection
+
+PLAN:
+- Recommend adequate fluids, rest and symptomatic treatment

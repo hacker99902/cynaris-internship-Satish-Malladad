@@ -1,0 +1,11 @@
+file,raw_wer,normalized_wer,raw_substitutions,raw_deletions,raw_insertions,reference_words,normalized_substitutions,normalized_deletions,normalized_insertions,normalized_reference_words,individual_target_met
+heldout_01.txt,2.9850746268656714,1.4084507042253522,2,0,0,67,1,0,0,71,True
+heldout_02.txt,8.064516129032258,3.076923076923077,4,1,0,62,1,1,0,65,True
+heldout_03.txt,10.16949152542373,6.451612903225806,4,2,0,59,2,2,0,62,True
+heldout_04.txt,5.0,3.1746031746031744,3,0,0,60,1,1,0,63,True
+heldout_05.txt,9.25925925925926,3.508771929824561,5,0,0,54,2,0,0,57,True
+heldout_06.txt,12.280701754385964,3.278688524590164,6,1,0,57,1,1,0,61,True
+heldout_07.txt,10.0,1.8181818181818181,4,0,1,50,1,0,0,55,True
+heldout_08.txt,9.836065573770492,7.6923076923076925,4,2,0,61,2,3,0,65,True
+heldout_09.txt,8.47457627118644,1.6129032258064515,5,0,0,59,1,0,0,62,True
+heldout_10.txt,6.451612903225806,4.477611940298507,4,0,0,62,2,0,1,67,True

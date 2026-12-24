@@ -1,0 +1,11 @@
+audio_file,status,raw_file,cleaned_file,soap_file,error
+heldout_01.mp3,SUCCESS,outputs/held_out_synthetic/transcripts/heldout_01_raw.txt,outputs/held_out_synthetic/transcripts/heldout_01_cleaned.txt,outputs/held_out_synthetic/soap_notes/heldout_01_soap.txt,
+heldout_02.mp3,SUCCESS,outputs/held_out_synthetic/transcripts/heldout_02_raw.txt,outputs/held_out_synthetic/transcripts/heldout_02_cleaned.txt,outputs/held_out_synthetic/soap_notes/heldout_02_soap.txt,
+heldout_03.mp3,SUCCESS,outputs/held_out_synthetic/transcripts/heldout_03_raw.txt,outputs/held_out_synthetic/transcripts/heldout_03_cleaned.txt,outputs/held_out_synthetic/soap_notes/heldout_03_soap.txt,
+heldout_04.mp3,SUCCESS,outputs/held_out_synthetic/transcripts/heldout_04_raw.txt,outputs/held_out_synthetic/transcripts/heldout_04_cleaned.txt,outputs/held_out_synthetic/soap_notes/heldout_04_soap.txt,
+heldout_05.mp3,SUCCESS,outputs/held_out_synthetic/transcripts/heldout_05_raw.txt,outputs/held_out_synthetic/transcripts/heldout_05_cleaned.txt,outputs/held_out_synthetic/soap_notes/heldout_05_soap.txt,
+heldout_06.mp3,SUCCESS,outputs/held_out_synthetic/transcripts/heldout_06_raw.txt,outputs/held_out_synthetic/transcripts/heldout_06_cleaned.txt,outputs/held_out_synthetic/soap_notes/heldout_06_soap.txt,
+heldout_07.mp3,SUCCESS,outputs/held_out_synthetic/transcripts/heldout_07_raw.txt,outputs/held_out_synthetic/transcripts/heldout_07_cleaned.txt,outputs/held_out_synthetic/soap_notes/heldout_07_soap.txt,
+heldout_08.mp3,SUCCESS,outputs/held_out_synthetic/transcripts/heldout_08_raw.txt,outputs/held_out_synthetic/transcripts/heldout_08_cleaned.txt,outputs/held_out_synthetic/soap_notes/heldout_08_soap.txt,
+heldout_09.mp3,SUCCESS,outputs/held_out_synthetic/transcripts/heldout_09_raw.txt,outputs/held_out_synthetic/transcripts/heldout_09_cleaned.txt,outputs/held_out_synthetic/soap_notes/heldout_09_soap.txt,
+heldout_10.mp3,SUCCESS,outputs/held_out_synthetic/transcripts/heldout_10_raw.txt,outputs/held_out_synthetic/transcripts/heldout_10_cleaned.txt,outputs/held_out_synthetic/soap_notes/heldout_10_soap.txt,
