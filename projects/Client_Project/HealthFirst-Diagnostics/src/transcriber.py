@@ -16,54 +16,12 @@ class MedicalTranscriber:
             device=self.device
         )
 
-        # General medical prompt used for most recordings
-        self.general_prompt = (
-            "Medical clinical dictation. "
-            "Terms include migraine, nausea, photophobia, "
-            "diabetes mellitus, HbA1c, glucose, sore throat, "
-            "pharyngitis, amoxicillin, lumbar disc herniation, "
-            "radiculopathy, BNP, cardiomegaly, pulmonary congestion, "
-            "micturition, leukocyte esterase, nitrites, "
-            "hypertension, amlodipine, ankle sprain, "
-            "perimenopause, FSH, pneumonia, and pleuritic chest pain. "
-            "Use accurate medical terminology."
-        )
-
-        # Specialized prompts for difficult recordings
-        self.case_prompts = {
-            "02": (
-                "Medical diabetes follow-up dictation. "
-                "Terms include type 2 diabetes mellitus, HbA1c, "
-                "seven point four percent, fasting glucose, "
-                "142 milligrams per decilitre, feet examination, "
-                "and intact sensation. "
-                "Use accurate clinical terminology and units."
-            ),
-
-            "05": (
-                "Medical cardiology clinical dictation. "
-                "The vocabulary includes progressive shortness of breath, "
-                "bilateral ankle swelling, jugular venous distension, "
-                "JVD, B N P, brain natriuretic peptide, "
-                "980 picograms per millilitre, cardiomegaly, "
-                "pulmonary vascular congestion, and heart failure. "
-                "Use accurate medical terminology and units."
-            )
-        }
-
-    def get_prompt(self, audio_path):
-        """
-        Select a specialized prompt for known recordings.
-        Use the general prompt for all other recordings.
-        """
-
-        audio_path = Path(audio_path)
-
-        case_number = audio_path.stem.split("_")[-1]
-
-        return self.case_prompts.get(
-            case_number,
-            self.general_prompt
+        self.medical_prompt = (
+            "Clinical dictation vocabulary: HbA1c, diabetes, "
+            "fasting glucose, milligrams, decilitre. "
+            "Write the spoken words faithfully. "
+            "Preserve number words as spoken. "
+            "Do not summarize, omit, or add content."
         )
 
     def transcribe(self, audio_path):
@@ -75,15 +33,17 @@ class MedicalTranscriber:
                 f"Audio file not found: {audio_path}"
             )
 
-        medical_prompt = self.get_prompt(audio_path)
-
         result = self.model.transcribe(
             str(audio_path),
             language="en",
             fp16=(self.device == "cuda"),
-            initial_prompt=medical_prompt,
+            initial_prompt=self.medical_prompt,
             temperature=0,
-            condition_on_previous_text=False
+            beam_size=5,
+            condition_on_previous_text=False,
+            compression_ratio_threshold=2.4,
+            logprob_threshold=-1.0,
+            no_speech_threshold=0.6
         )
 
         return result["text"].strip()

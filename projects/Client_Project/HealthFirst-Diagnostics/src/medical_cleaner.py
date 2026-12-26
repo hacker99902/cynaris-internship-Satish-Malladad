@@ -1,4 +1,7 @@
+
 import re
+
+
 class MedicalTextCleaner:
 
     def __init__(self):
@@ -19,7 +22,6 @@ class MedicalTextCleaner:
             "r/o": "rule out"
         }
 
-        # Only high-confidence spelling corrections.
         self.spelling_corrections = {
             "telofibular": "talofibular",
             "hypertention": "hypertension",
@@ -44,6 +46,26 @@ class MedicalTextCleaner:
                 text,
                 flags=re.IGNORECASE
             )
+
+        return text
+
+    def normalize_medical_terms(self, text):
+
+        # Normalize separated BNP letters.
+        text = re.sub(
+            r"\bb\s+n\s+p\b",
+            "BNP",
+            text,
+            flags=re.IGNORECASE
+        )
+
+        # Correct the commonly misrecognized ligament term.
+        text = re.sub(
+            r"\btelophibular\b",
+            "talofibular",
+            text,
+            flags=re.IGNORECASE
+        )
 
         return text
 
@@ -76,13 +98,16 @@ class MedicalTextCleaner:
         # Step 1: Expand medical abbreviations.
         cleaned_text = self.expand_abbreviations(cleaned_text)
 
-        # Step 2: Correct known spelling errors.
+        # Step 2: Normalize specific medical terms.
+        cleaned_text = self.normalize_medical_terms(cleaned_text)
+
+        # Step 3: Correct known spelling errors.
         cleaned_text = self.correct_spelling(cleaned_text)
 
-        # Step 3: Normalize whitespace.
+        # Step 4: Normalize whitespace.
         cleaned_text = re.sub(r"\s+", " ", cleaned_text)
 
-        # Step 4: Capitalize the first letter of each sentence.
+        # Step 5: Capitalize the first letter of each sentence.
         cleaned_text = re.sub(
             r"([.!?]\s+)([a-z])",
             lambda match: match.group(1) + match.group(2).upper(),
@@ -98,7 +123,8 @@ if __name__ == "__main__":
 
     sample = (
         "Patient c/o SOB. H/O HTN. "
-        "Point tenderness over anterior telofibular ligament."
+        "B N P elevated. "
+        "Point tenderness over anterior telophibular ligament."
     )
 
     print("Original:", sample)

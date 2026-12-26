@@ -1,0 +1,4 @@
+scaler,train_mean_first_feature,train_std_first_feature,test_rows_transformed
+StandardScaler,1.258252761241844e-16,1.0,60
+MinMaxScaler,0.7,0.39475730941090037,60
+RobustScaler,-0.6,0.7895146188218006,60

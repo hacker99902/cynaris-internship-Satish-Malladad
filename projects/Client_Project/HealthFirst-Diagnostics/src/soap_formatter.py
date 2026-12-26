@@ -1,216 +1,184 @@
-from langchain_groq import ChatGroq
-from langchain_core.messages import SystemMessage, HumanMessage
-from dotenv import load_dotenv
-import os
+
+import re
+
 
 class SOAPFormatter:
+    """Generate conservative SOAP notes without external APIs."""
+
+    OBJECTIVE_PATTERNS = [
+        r"\bblood pressure\s+\d",
+        r"\bheart rate\b",
+        r"\brespiratory rate\b",
+        r"\boxygen saturation\b",
+        r"\btemperature\b",
+        r"\bhba1c\b",
+        r"\bfasting glucose\b",
+        r"\bbnp\b",
+        r"\bfsh\b",
+        r"\bexamination shows\b",
+        r"\bexamination revealed\b",
+        r"\bexamination is\b",
+        r"\bappears\b",
+        r"\bnoted\b",
+        r"\bpositive\b",
+        r"\bintact\b",
+        r"\bdullness to percussion\b",
+        r"\breduced air entry\b",
+        r"\bexudate\b",
+        r"\bdipstick\b",
+        r"\bjugular venous distension\b",
+        r"\belevated at\b",
+        r"\bpercussion\b",
+        r"\bpoint tenderness\b",
+    ]
+
+    INCOMPLETE_TERMS = {
+        "hype",
+        "hyper",
+        "hypo",
+    }
 
     def __init__(self):
+        # No API key, network connection, or external model required.
+        pass
 
-        load_dotenv()
+    def _split_sentences(self, transcript):
+        """Split transcript into non-empty sentences."""
+        parts = re.split(r"(?<=[.!?])\s+", transcript.strip())
+        return [part.strip() for part in parts if part.strip()]
 
-        api_key = os.getenv("GROQ_API_KEY")
+    def _is_incomplete(self, sentence):
+        """Reject obvious cut-off fragments."""
+        text = sentence.strip()
 
-        if not api_key:
-            raise ValueError(
-                "GROQ_API_KEY not found. Check your .env file."
-            )
+        if not text:
+            return True
 
-        self.llm = ChatGroq(
-            model="openai/gpt-oss-120b",
-            temperature=0,
-            api_key=api_key
+        # Reject very short, cut-off transcript fragments.
+        fragment = text.rstrip(".!?").strip()
+
+        if len(fragment) <= 2:
+            return True
+
+        # Reject sentences ending with unfinished punctuation or connectors.
+        if text.endswith(("...", "—", "-", ",")):
+            return True
+
+        # Reject explicitly incomplete assessment/plan labels.
+        if re.fullmatch(
+            r"(assessment|diagnosis|plan)\s*[,.:]?\s*",
+            text,
+            flags=re.IGNORECASE,
+        ):
+            return True
+
+        return False
+
+    def _classify_sentence(self, sentence):
+        """
+        Classify only clear, explicitly documented information.
+        Unknown statements are retained under Subjective rather than
+        being turned into unsupported diagnoses or treatment plans.
+        """
+        text = sentence.strip()
+        lower = text.lower()
+
+        if self._is_incomplete(text):
+            return None
+
+        # Assessment requires an explicit, complete clinician label.
+        assessment_match = re.match(
+            r"^(assessment|clinical impression|diagnosis)\s*:\s*(.+)$",
+            text,
+            flags=re.IGNORECASE,
         )
 
-    def format_note(self, transcript):
+        if assessment_match:
+            content = assessment_match.group(2).strip()
+            normalized = content.rstrip(".!?").lower()
 
+            if (
+                content
+                and normalized not in self.INCOMPLETE_TERMS
+                and not self._is_incomplete(content)
+            ):
+                return "ASSESSMENT", content
+
+            return None
+
+        # Plan requires an explicit Plan label.
+        plan_match = re.match(
+            r"^plan\s*:\s*(.+)$",
+            text,
+            flags=re.IGNORECASE,
+        )
+
+        if plan_match:
+            content = plan_match.group(1).strip()
+
+            if content and not self._is_incomplete(content):
+                return "PLAN", content
+
+            return None
+
+        # Objective findings and measurements.
+        if any(
+            re.search(pattern, lower)
+            for pattern in self.OBJECTIVE_PATTERNS
+        ):
+            return "OBJECTIVE", text
+
+        # Do not interpret partial assessment words as diagnoses.
+        if re.match(
+            r"^(assessment|diagnosis|clinical impression)\b",
+            lower,
+        ):
+            return None
+
+        # Do not infer a plan from phrases such as "routine follow-up".
+        # Only an explicitly labelled Plan is accepted.
+        return "SUBJECTIVE", text
+
+    def format_note(self, transcript):
         if not isinstance(transcript, str):
             raise TypeError("Transcript must be a string")
 
         if not transcript.strip():
             raise ValueError("Transcript cannot be empty")
 
-        system_prompt = """
-You are a medical documentation assistant.
+        sections = {
+            "SUBJECTIVE": [],
+            "OBJECTIVE": [],
+            "ASSESSMENT": [],
+            "PLAN": [],
+        }
 
-Your task is to convert the provided clinical transcript
-into a structured SOAP note.
+        for sentence in self._split_sentences(transcript):
+            result = self._classify_sentence(sentence)
 
-Follow the exact structure and clinical accuracy rules below.
+            if result is None:
+                continue
 
-SUBJECTIVE:
-Include:
-- Patient-reported symptoms and complaints.
-- Duration and onset of symptoms.
-- Relevant medical history explicitly mentioned.
-- Patient-reported negative symptoms.
-- Patient demographics explicitly stated, including age and sex.
+            section, content = result
+            sections[section].append(content)
 
-OBJECTIVE:
-Include only explicitly documented:
-- Measurable clinical values.
-- Vital signs.
-- Laboratory and investigation results.
-- Physical examination findings.
-- Other directly observed clinical findings.
+        output = []
 
-ASSESSMENT:
-Include only:
-- Diagnoses explicitly stated by the clinician.
-- Clinical impressions explicitly stated by the clinician.
+        for section, entries in sections.items():
+            content = "\n".join(entries) if entries else "Not mentioned"
+            output.append(f"{section}:\n{content}")
 
-Do not create a diagnosis based on symptoms, medical history,
-laboratory values, or examination findings.
-
-PLAN:
-Include only explicitly documented:
-- Treatments.
-- Medications.
-- Investigations ordered or planned.
-- Follow-up instructions.
-- Other management actions stated by the clinician.
-
-STRICT CLINICAL ACCURACY RULES:
-
-1. Use only information explicitly present in the transcript.
-
-2. Never invent, assume, or add clinical information.
-
-3. Preserve the original medical terminology and wording
-   as closely as possible.
-
-4. Do not replace ordinary phrases with medical synonyms.
-   For example, retain "sensitivity to light" instead of
-   changing it to "photophobia".
-
-5. Do not add units that are absent from the transcript.
-
-6. Do not convert, modify, or reinterpret numerical values.
-
-7. Patient-reported symptoms and patient-reported negative
-   symptoms must belong in Subjective.
-
-8. Do not move patient-reported symptoms into Objective.
-
-9. Objective must contain only explicitly documented
-   measurements, test results, vital signs, and examination
-   findings. Do not assume that a symptom was measured.
-
-10. Include a diagnosis in Assessment only when the clinician
-    explicitly states it as a diagnosis or clinical impression.
-
-11. Do not classify an existing medical history as a new
-    diagnosis or current assessment unless the clinician
-    explicitly identifies it as the current assessment.
-
-12. Do not infer diagnoses from symptoms, examination findings,
-    medical history, or laboratory results.
-
-13. Do not duplicate the same clinical fact across multiple
-    SOAP sections.
-
-14. Place each fact in the section that best matches its
-    explicitly documented source and meaning.
-
-15. Do not assume that a symptom was patient-reported or
-    objectively measured if the transcript does not establish
-    that distinction. Preserve the statement without inventing
-    its source or context.
-
-16. Do not interpret incomplete, unclear, or cut-off transcript
-    fragments as diagnoses, treatments, or clinical instructions.
-
-17. If a transcript contains an incomplete or unintelligible
-    phrase, do not guess its intended meaning. Exclude it from
-    the SOAP note unless it is necessary to document the
-    uncertainty. Never turn it into a clinical conclusion.
-
-18. Preserve patient demographics explicitly stated in the
-    transcript, including age and sex, under Subjective.
-
-19. Never change medical terms, spelling, numerical values,
-    or measurement units based on assumptions.
-
-20. Do not add medical recommendations, treatment suggestions,
-    explanations, or advice.
-
-21. Do not use external medical knowledge to complete missing
-    information.
-
-22. If a SOAP section has no explicitly supported information,
-    write exactly: "Not mentioned".
-
-23. Maintain concise, professional clinical documentation
-    without changing the meaning of the transcript.
-
-24. An isolated, incomplete, or cut-off word must never
-    be treated as a diagnosis or clinical impression.
-
-25. If a possible diagnosis is only partially transcribed,
-    such as "Hype", "Hyper", or another incomplete fragment,
-    write "Not mentioned" under Assessment unless the
-    complete diagnosis is explicitly supported by the transcript.
-
-26. Do not complete or guess a medical term from its
-    partial spelling or surrounding context.
-
-OUTPUT FORMAT:
-
-Return only the following four sections:
-
-SUBJECTIVE:
-[Patient-reported information and explicitly stated demographics]
-
-OBJECTIVE:
-[Explicitly documented measurements, results, and examination findings]
-
-ASSESSMENT:
-[Only explicitly stated clinician diagnoses or clinical impressions]
-
-PLAN:
-[Only explicitly stated treatments, medications, investigations,
-and follow-up instructions]
-
-IMPORTANT:
-- Do not include an introduction.
-- Do not include a conclusion.
-- Do not include explanations about your formatting.
-- Do not include information outside the four SOAP sections.
-- Do not generate unsupported clinical information.
-"""
-
-        messages = [
-            SystemMessage(content=system_prompt),
-            HumanMessage(
-                content=f"Format this transcript:\n\n{transcript}"
-            )
-        ]
-
-        response = self.llm.invoke(messages)
-
-        if isinstance(response.content, str):
-            return response.content.strip()
-
-        # Handle providers that return content as blocks.
-        return "".join(
-            block.get("text", "")
-            for block in response.content
-            if isinstance(block, dict)
-        ).strip()
+        return "\n\n".join(output)
 
 
 if __name__ == "__main__":
-
     formatter = SOAPFormatter()
 
-    sample_transcript = """
-    Patient is a 34-year-old female presenting with
-    acute onset headache, nausea, and sensitivity to
-    light for the past 12 hours. No fever or neck stiffness.
-    Blood pressure 118 over 76.
-    """
-
-    soap_note = formatter.format_note(sample_transcript)
+    sample_transcript = (
+        "Patient is a 34-year-old female presenting with acute "
+        "headache and nausea. No fever or neck stiffness. "
+        "Blood pressure 118 over 76."
+    )
 
     print("\n========== SOAP NOTE ==========\n")
-    print(soap_note)
+    print(formatter.format_note(sample_transcript))

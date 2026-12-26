@@ -1,0 +1,13 @@
+test_id,category,user_query,expected_tool
+T001,Calculation,What is 25 multiplied by 4?,calculator
+T002,Calculation,What is 100 divided by 5?,calculator
+T003,Date,What is today date?,get_current_date
+T004,DateTime,What is the current date and time?,get_current_datetime
+T005,Date,How many days between 2026-01-01 and 2026-01-10?,days_between_dates
+T006,Conversion,Convert 5 kilometers to meters.,convert_units
+T007,Conversion,Convert 2 hours to minutes.,convert_units
+T008,Weather,What is the weather in Bengaluru?,get_weather
+T009,Web Search,Search for the latest Python release.,web_search
+T010,General,Explain what artificial intelligence is.,llm_response
+T011,Calculation,What is 144 divided by 12?,calculator
+T012,Conversion,Convert 1 kilogram to grams.,convert_units
