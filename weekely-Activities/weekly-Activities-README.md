@@ -241,15 +241,98 @@ This document summarizes the weekly learning activities, practical exercises, an
 
 **Deliverable specified in the portal:** `docs/enhancement_plan.md`, approved by the mentor before Week 4.
 
+
+---
+
+## Week 4 — Evaluation
+
+**Completion shown in internship portal:** 6/6 lessons
+
+### Day 1 — Model Evaluation Metrics: Precision, Recall, AUC
+
+**Task:** Cross-validation and evaluation.
+
+**Focus:** Use k-fold cross-validation to obtain a more reliable estimate of model generalisation performance than a single train/test split.
+
+**Activities**
+- Run 5-fold cross-validation on the best model saved as `models/best_model.pkl`.
+- Print the mean and standard deviation of accuracy or RMSE across folds.
+- Plot a learning curve showing training score versus validation score across training-set sizes.
+- Save the learning curve as `models/learning_curve.png`.
+- Append cross-validation scores to `models/results.csv`.
+
+**Deliverable specified in the portal:** `models/results.csv` containing cross-validation scores and `models/learning_curve.png`.
+
+### Day 2 — Bias-Variance Tradeoff and Regularisation
+
+**Task:** Hyperparameter tuning.
+
+**Focus:** Systematically search for better model settings and document the improvement over the baseline.
+
+**Activities**
+- Define a parameter grid for the best model, using 3–5 parameters with 2–3 values each.
+- Run `RandomizedSearchCV` with `n_iter=20` and `cv=5` on the training set.
+- Print the best parameters and best cross-validation score.
+- Retrain the model on the full training data using the best parameters and save it as `models/tuned_model.pkl`.
+- Update `models/model_card.md` with the tuned parameters and improved score.
+
+**Deliverable specified in the portal:** `models/tuned_model.pkl` and an updated `models/model_card.md` showing the improvement.
+
+### Day 3 — Model Serialisation: Joblib and Pickle
+
+**Task:** Choose the right metrics.
+
+**Focus:** Select and compute evaluation metrics that are appropriate for the problem rather than relying on accuracy alone.
+
+**Activities**
+- Identify whether the problem requires precision/recall, F1, AUC-ROC, or regression metrics such as RMSE/MAE.
+- Compute the relevant metrics using the tuned model's test-set predictions.
+- Build a confusion matrix and plot it as a heatmap.
+- Write `docs/model_performance.md` containing a table of metrics and their interpretation.
+- Clearly state which metric is being optimised and why.
+
+**Deliverable specified in the portal:** `docs/model_performance.md` with a metrics table and interpretation.
+
+### Day 4 — FastAPI Model Serving Endpoint
+
+**Task:** Implement the enhancement (Day 1).
+
+**Focus:** Begin the enhancement planned in Week 3 by adding a vector memory store so the assistant can remember facts from previous sessions.
+
+**Activities**
+- Implement the first sub-task from the enhancement plan: add a vector memory store.
+- Create a new enhancement branch (the portal shows `b-feature/enhancement`).
+- Write skeleton code with clear TODO comments for the remaining sub-tasks.
+- Verify that the main project still runs without errors after the changes.
+- Commit the enhancement skeleton with a descriptive commit message.
+
+**Deliverable specified in the portal:** GitHub commit containing the enhancement skeleton, with the project still running without errors.
+
+### Day 5 — Week 4 Project: Package and Serve Your Model
+
+**Task:** Package and serve the model.
+
+**Focus:** Build a production-ready serving layer so a model can be queried through an HTTP API.
+
+**Activities**
+- Create `app.py` with a FastAPI application exposing a `/predict` endpoint.
+- Configure the endpoint to accept a JSON request containing the required input data.
+- Add a `/health` endpoint returning a status and model information.
+- Test the service by running `uvicorn app:app --reload` and calling the prediction endpoint.
+- Commit `app.py` and `requirements.txt`.
+
+**Deliverable specified in the portal:** `app.py` and `requirements.txt`, with the prediction and health endpoints tested.
+
 ---
 
 ## Learning Summary
 
-Across the first three weeks, the activities progress from setting up and exploring a Python-based project to preparing data and learning supervised machine-learning model workflows.
+Across the first four weeks, the activities progress from project setup and data preparation to model development, evaluation, tuning, and serving.
 
 - **Week 1:** Project setup, repository and codebase exploration, data-flow understanding, sample-data loading, and producing an initial application output.
 - **Week 2:** Exploratory data analysis, missing-value handling, feature engineering, scaling, and assembling an end-to-end preprocessing pipeline.
 - **Week 3:** Baseline model training, classification and scoring, decision-tree interpretability, best-model selection, and planning a vector-memory enhancement.
+- **Week 4:** Cross-validation, hyperparameter tuning, evaluation metrics, beginning the vector-memory enhancement, and packaging a model behind a FastAPI service.
 
 ---
 
@@ -257,5 +340,6 @@ Across the first three weeks, the activities progress from setting up and explor
 
 - Activity names and deliverables are transcribed from the internship-portal screenshots provided.
 - The portal's lesson titles and task descriptions are not always identical; where they differ, both the displayed lesson title and the task focus are retained.
+- The Week 4 portal indicates 6/6 lessons completed, but the screenshots provided show Days 1–5 only. No details have been invented for an unseen sixth lesson.
 - Deliverables above are the deliverables specified by the portal. Their listing does not independently verify that each file exists in the repository.
 - Add subsequent weeks to this same README as their activity screenshots and completion details become available.
