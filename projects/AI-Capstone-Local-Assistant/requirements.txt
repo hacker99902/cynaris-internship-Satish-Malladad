@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+ollama
+pydantic
+python-dotenv
+httpx
+numpy
+ddgs
