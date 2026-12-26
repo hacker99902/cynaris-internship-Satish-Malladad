@@ -1,0 +1,345 @@
+# Weekly Activities — AI/ML Internship
+
+This document summarizes the weekly learning activities, practical exercises, and deliverables completed as part of the AI/ML internship. The activities are organized by week and day.
+
+> **Project context:** The practical exercises use the **AI Capstone — Local AI Assistant with Ollama** as the project dataset/application context where specified. This file documents the weekly learning activities; the Capstone application's architecture and implementation are documented separately in `projects/AI-Capstone-Local-Assistant/README.md`.
+
+---
+
+## Week 1 — Foundation
+
+**Completion shown in internship portal:** 5/5 lessons
+
+### Day 1 — Python for ML: NumPy Fundamentals
+
+**Focus:** Clone and run the project locally, verify the environment, and get familiar with the Python setup used for machine-learning work.
+
+**Activities**
+- Clone the internship repository.
+- Create and activate a Python virtual environment.
+- Install the required project dependencies.
+- Install and run the local Ollama model (`llama3.2:3b`).
+- Run the application and verify that it responds.
+- Capture evidence of the running application.
+- Create a Git repository commit documenting the setup.
+
+**Deliverable shown in the portal:** Screenshot of the running application and a Git commit containing setup notes in the README.
+
+### Day 2 — Pandas for Data Manipulation
+
+**Focus:** Explore the codebase and understand its organization.
+
+**Activities**
+- List the top-level directories in the project.
+- Identify the main entry-point file.
+- Identify important Python modules and describe their responsibilities.
+- Locate configuration and environment-related files.
+- Document the project folder structure with a short description of each folder.
+
+**Deliverable shown in the portal:** README documentation describing the project folder structure.
+
+### Day 3 — Data Loading, Cleaning and Inspection
+
+**Focus:** Understand how data enters the application, how it is processed, and what output it produces.
+
+**Activities**
+- Identify the input data or input source accepted by the project.
+- Trace the data-processing flow through the relevant code.
+- Identify the output produced by the project.
+- Draw a simple data-flow diagram using ASCII.
+- Document local LLM inference with Ollama, system prompts, and conversational context.
+
+**Deliverable shown in the portal:** README update containing an ASCII data-flow diagram.
+
+### Day 4 — Exploratory Data Analysis (EDA)
+
+**Focus:** Load a sample dataset into the project and inspect its basic properties.
+
+**Activities**
+- Obtain a sample dataset, including a custom system prompt and a set of 10 test questions for the assistant.
+- Load the dataset using Pandas or the project's native data-loading method.
+- Print the number of rows, columns, and data types.
+- Display a five-row preview.
+- Log or display the dataset in the project's UI or terminal.
+- Commit the sample dataset to the repository.
+
+**Deliverable shown in the portal:** Screenshot showing the data loaded in the project and a committed sample dataset (for example, `data/sample_dataset.csv`).
+
+### Day 5 — Data Visualisation: Matplotlib and Seaborn
+
+**Focus:** Produce and capture a visible result from the project using the loaded dataset.
+
+**Activities**
+- Run the project using the loaded dataset.
+- Capture the local assistant responding correctly to at least three test questions through the CLI.
+- Save the output as an image or text/CSV evidence file.
+- Add a short README section describing the data used and the output obtained.
+- Commit the script, data, and output file.
+- Review the result and identify any surprises to discuss with the mentor.
+
+**Deliverable shown in the portal:** A project output (the portal screenshot displays a generated function/output value).
+
+---
+
+## Week 2 — Feature Engineering
+
+**Completion shown in internship portal:** 5/5 lessons
+
+### Day 1 — Feature Engineering and Encoding
+
+**Task:** Run EDA on the project dataset.
+
+**Focus:** Explore the loaded project dataset to understand distributions, outliers, and patterns before further processing.
+
+**Activities**
+- Load the sample dataset and run `df.describe()`; note unexpected minimum and maximum values.
+- Plot the distribution of the target variable using a histogram or `value_counts()`.
+- Find the three strongest correlations between features.
+- Identify columns with more than 5% missing values.
+- Write a five-bullet EDA summary at the top of the notebook.
+
+**Deliverable specified in the portal:** `notebooks/week2_day1_eda.ipynb` containing EDA on the project dataset.
+
+### Day 2 — Feature Scaling and Selection
+
+**Task:** Handle missing data.
+
+**Focus:** Identify, document, and handle missing values using a strategy appropriate to each column's data type.
+
+**Activities**
+- Find columns containing missing values using `df.isnull().sum()`.
+- Impute numeric columns using the median rather than the mean, to reduce sensitivity to outliers.
+- Impute categorical columns using the mode or an `"Unknown"` category.
+- Consider dropping columns with more than 40% missing values.
+- Verify that no missing values remain using `assert df.isnull().sum().sum() == 0`.
+
+**Deliverable specified in the portal:** `data/cleaned_dataset.csv`, with zero missing values verified.
+
+### Day 3 — Handling Imbalanced Data: SMOTE
+
+**Task:** Feature engineering.
+
+**Focus:** Create at least two useful features from existing columns and assess whether they add meaningful information.
+
+**Activities**
+- Review numeric columns for useful ratios, differences, or logarithmic transformations.
+- Review date/time columns for extractable values such as year, month, and day of week.
+- Create `feature_1` as a ratio, interaction, or derived field, and document why it may help.
+- Create `feature_2` as a text length, count, or binned numerical field.
+- Rerun EDA on the engineered features to check whether they add useful signal.
+
+**Deliverable specified in the portal:** `notebooks/feature_engineering.ipynb` with at least two new features explained.
+
+### Day 4 — Train/Test Split and Cross-Validation
+
+**Task:** Normalise and scale.
+
+**Focus:** Apply suitable scaling to numeric features and document the scaler choice.
+
+**Activities**
+- Identify features that need scaling because of different units, ranges, or variances.
+- Apply `StandardScaler` to features intended for gradient-based models.
+- Apply `MinMaxScaler` when bounded inputs in the range `[0, 1]` are required.
+- Compare feature distributions before and after scaling using side-by-side histograms.
+- Save the fitted scaler as `models/scaler.pkl` for reuse in the serving pipeline.
+
+**Deliverable specified in the portal:** `notebooks/scaling.ipynb` with before/after comparisons and `models/scaler.pkl`.
+
+### Day 5 — Week 2 Project: End-to-End Preprocessing Pipeline
+
+**Task:** Combine preprocessing operations into one callable pipeline.
+
+**Focus:** Create a reusable function that applies the data-preparation steps consistently.
+
+**Activities**
+- Create `preprocessing/pipeline.py` with a `preprocess(df)` function.
+- Make the function load/process the CSV, handle missing values, engineer features, scale the data, and return `X, y`.
+- Add a `__main__` block so running the file processes `data/cleaned_dataset.csv` end to end.
+- Write a three-line docstring describing the function.
+- Run `python preprocessing/pipeline.py` and verify that it completes without errors.
+
+**Deliverable specified in the portal:** `preprocessing/pipeline.py` containing a documented, callable preprocessing function that runs without errors.
+
+---
+
+## Week 3 — ML Models
+
+**Completion shown in internship portal:** 5/5 lessons
+
+### Day 1 — Linear Regression: Scikit-Learn
+
+**Task:** Add a baseline model.
+
+**Focus:** Train a simple baseline model on the processed dataset to establish a reference score before trying more complex approaches.
+
+**Activities**
+- Run `preprocessing/pipeline.py` to confirm the data is ready.
+- Train a `LogisticRegression` or `LinearRegression` baseline using Scikit-learn.
+- Print the model's accuracy or RMSE, along with a five-row sample comparing predictions with actual values.
+- Save predictions to `models/linear_predictions.csv`.
+- Save the baseline score to `models/results.csv` with the model name, metric name, score, and date.
+
+**Deliverable specified in the portal:** `models/linear_predictions.csv` and `models/results.csv` containing baseline scores.
+
+### Day 2 — Logistic Regression and Classification
+
+**Task:** Add classification/scoring.
+
+**Focus:** Improve on the baseline using a tree-based classifier or ranker and compare its score with the baseline.
+
+**Activities**
+- Train a `RandomForestClassifier` or `GradientBoostingClassifier` on the dataset.
+- Compare its score against the baseline recorded in `models/results.csv`.
+- Identify the five most important features using `model.feature_importances_`.
+- Save predictions to `data/scored_records.csv`.
+- Append the new model's score as a row in `models/results.csv`.
+
+**Deliverable specified in the portal:** `data/scored_records.csv` and an updated `models/results.csv`.
+
+### Day 3 — Decision Trees and Random Forests
+
+**Task:** Add decision-tree rules.
+
+**Focus:** Train a shallow decision tree and extract human-readable rules to make model decisions easier to interpret.
+
+**Activities**
+- Train a `DecisionTreeClassifier` with `max_depth=5`.
+- Export the decision rules to text using `sklearn.tree.export_text()`.
+- Save the rules to `models/decision_tree_rules.txt`.
+- Plot and save feature importances as `models/feature_importances.png`.
+- Append the decision-tree score to `models/results.csv`.
+
+**Deliverable specified in the portal:** `models/decision_tree_rules.txt` and `models/feature_importances.png`.
+
+### Day 4 — SVM and KNN: When to Use What
+
+**Task:** Train the best model.
+
+**Focus:** Compare the evaluated models and train a final optimised version of the best-performing model.
+
+**Activities**
+- Read `models/results.csv` and identify the best model using the selected metric.
+- Retrain that model on the full training set, rather than only the train/test split.
+- Save the model as `models/best_model.pkl` using `joblib`.
+- Create `models/model_card.md` documenting the model name, training data, metric, and known limitations.
+- Commit both files for mentor review before Week 4.
+
+**Deliverable specified in the portal:** `models/best_model.pkl` and `models/model_card.md`.
+
+### Day 5 — Hyperparameter Tuning: GridSearch and RandomSearch
+
+**Task:** Design an enhancement plan.
+
+**Focus:** Plan a specific improvement to the assistant before starting Week 4.
+
+**Activities**
+- Define the enhancement: add a vector memory store so the assistant can remember facts from previous sessions.
+- Write `docs/enhancement_plan.md` with the goal, technique, expected metric improvement, and files to change.
+- List any new libraries or data sources required.
+- Estimate the work by dividing the enhancement into three subtasks, each taking less than two hours.
+- Obtain mentor approval of `docs/enhancement_plan.md` before starting Week 4.
+
+**Deliverable specified in the portal:** `docs/enhancement_plan.md`, approved by the mentor before Week 4.
+
+
+---
+
+## Week 4 — Evaluation
+
+**Completion shown in internship portal:** 6/6 lessons
+
+### Day 1 — Model Evaluation Metrics: Precision, Recall, AUC
+
+**Task:** Cross-validation and evaluation.
+
+**Focus:** Use k-fold cross-validation to obtain a more reliable estimate of model generalisation performance than a single train/test split.
+
+**Activities**
+- Run 5-fold cross-validation on the best model saved as `models/best_model.pkl`.
+- Print the mean and standard deviation of accuracy or RMSE across folds.
+- Plot a learning curve showing training score versus validation score across training-set sizes.
+- Save the learning curve as `models/learning_curve.png`.
+- Append cross-validation scores to `models/results.csv`.
+
+**Deliverable specified in the portal:** `models/results.csv` containing cross-validation scores and `models/learning_curve.png`.
+
+### Day 2 — Bias-Variance Tradeoff and Regularisation
+
+**Task:** Hyperparameter tuning.
+
+**Focus:** Systematically search for better model settings and document the improvement over the baseline.
+
+**Activities**
+- Define a parameter grid for the best model, using 3–5 parameters with 2–3 values each.
+- Run `RandomizedSearchCV` with `n_iter=20` and `cv=5` on the training set.
+- Print the best parameters and best cross-validation score.
+- Retrain the model on the full training data using the best parameters and save it as `models/tuned_model.pkl`.
+- Update `models/model_card.md` with the tuned parameters and improved score.
+
+**Deliverable specified in the portal:** `models/tuned_model.pkl` and an updated `models/model_card.md` showing the improvement.
+
+### Day 3 — Model Serialisation: Joblib and Pickle
+
+**Task:** Choose the right metrics.
+
+**Focus:** Select and compute evaluation metrics that are appropriate for the problem rather than relying on accuracy alone.
+
+**Activities**
+- Identify whether the problem requires precision/recall, F1, AUC-ROC, or regression metrics such as RMSE/MAE.
+- Compute the relevant metrics using the tuned model's test-set predictions.
+- Build a confusion matrix and plot it as a heatmap.
+- Write `docs/model_performance.md` containing a table of metrics and their interpretation.
+- Clearly state which metric is being optimised and why.
+
+**Deliverable specified in the portal:** `docs/model_performance.md` with a metrics table and interpretation.
+
+### Day 4 — FastAPI Model Serving Endpoint
+
+**Task:** Implement the enhancement (Day 1).
+
+**Focus:** Begin the enhancement planned in Week 3 by adding a vector memory store so the assistant can remember facts from previous sessions.
+
+**Activities**
+- Implement the first sub-task from the enhancement plan: add a vector memory store.
+- Create a new enhancement branch (the portal shows `b-feature/enhancement`).
+- Write skeleton code with clear TODO comments for the remaining sub-tasks.
+- Verify that the main project still runs without errors after the changes.
+- Commit the enhancement skeleton with a descriptive commit message.
+
+**Deliverable specified in the portal:** GitHub commit containing the enhancement skeleton, with the project still running without errors.
+
+### Day 5 — Week 4 Project: Package and Serve Your Model
+
+**Task:** Package and serve the model.
+
+**Focus:** Build a production-ready serving layer so a model can be queried through an HTTP API.
+
+**Activities**
+- Create `app.py` with a FastAPI application exposing a `/predict` endpoint.
+- Configure the endpoint to accept a JSON request containing the required input data.
+- Add a `/health` endpoint returning a status and model information.
+- Test the service by running `uvicorn app:app --reload` and calling the prediction endpoint.
+- Commit `app.py` and `requirements.txt`.
+
+**Deliverable specified in the portal:** `app.py` and `requirements.txt`, with the prediction and health endpoints tested.
+
+---
+
+## Learning Summary
+
+Across the first four weeks, the activities progress from project setup and data preparation to model development, evaluation, tuning, and serving.
+
+- **Week 1:** Project setup, repository and codebase exploration, data-flow understanding, sample-data loading, and producing an initial application output.
+- **Week 2:** Exploratory data analysis, missing-value handling, feature engineering, scaling, and assembling an end-to-end preprocessing pipeline.
+- **Week 3:** Baseline model training, classification and scoring, decision-tree interpretability, best-model selection, and planning a vector-memory enhancement.
+- **Week 4:** Cross-validation, hyperparameter tuning, evaluation metrics, beginning the vector-memory enhancement, and packaging a model behind a FastAPI service.
+
+---
+
+## Notes
+
+- Activity names and deliverables are transcribed from the internship-portal screenshots provided.
+- The portal's lesson titles and task descriptions are not always identical; where they differ, both the displayed lesson title and the task focus are retained.
+- The Week 4 portal indicates 6/6 lessons completed, but the screenshots provided show Days 1–5 only. No details have been invented for an unseen sixth lesson.
+- Deliverables above are the deliverables specified by the portal. Their listing does not independently verify that each file exists in the repository.
+- Add subsequent weeks to this same README as their activity screenshots and completion details become available.
