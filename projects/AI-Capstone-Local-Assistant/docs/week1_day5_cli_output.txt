@@ -1,0 +1,6 @@
+===== TEST 1: CALCULATION =====
+{"response":"The answer to 125 multiplied by 24 is 3000.","model":"llama3.2:3b","conversation_id":43,"success":true}
+===== TEST 2: UNIT CONVERSION =====
+{"response":"To convert kilometers to meters, we can use a simple conversion factor: 1 kilometer = 1000 meters.\n\nSo, let's convert 5 kilometers to meters:\n\n5 km x 1000 m/km = 5000 m\n\nTherefore, 5 kilometers is equal to 5000 meters.","model":"llama3.2:3b","conversation_id":44,"success":true}
+===== TEST 3: CURRENT DATE =====
+{"response":"Today's date is 2026-12-26.","model":"llama3.2:3b","conversation_id":45,"success":true}
