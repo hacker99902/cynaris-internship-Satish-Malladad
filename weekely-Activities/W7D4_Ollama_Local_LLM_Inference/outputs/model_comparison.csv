@@ -1,0 +1,36 @@
+question_id,question,model,elapsed_seconds,prompt_eval_count,eval_count,response,manual_quality_notes
+1,"What is a local large language model, and why might someone run one on a laptop?",llama3.2:3b,3.4572,76,160,"A local large language model (LLM) is a computer program that uses artificial intelligence (AI) to process and understand human language. Unlike cloud-based language models, which rely on remote servers, a local LLM is stored and run on a personal computer or laptop.
+
+Someone might run a local LLM on a laptop for several reasons:
+
+1. **Data security and privacy**: By storing the model locally, users can maintain control over their data and avoid sending sensitive information to remote servers.
+2. **Faster response times**: Local models can respond faster to user queries since they don't need to wait for data to be transmitted from a remote server.
+3. **Lower latency**: Running a local model reduces latency, which is the delay between the time a user inputs a query and the time the",
+1,"What is a local large language model, and why might someone run one on a laptop?",qwen2.5:3b,39.6793,64,160,"A local large language model is a version of a pre-trained language model that you can run on your own device, like a laptop. This means you don't need to rely on a server or internet connection to use it.
+
+Someone might run a local model on a laptop for several reasons:
+
+1. **Privacy**: If you're using the model for personal or sensitive tasks, running it locally can help keep your data private and secure.
+2. **Speed**: If the model is complex, running it locally can be faster because it doesn't need to send data over the internet.
+3. **Cost**: Using a local model can be cheaper, especially if you're running it on a laptop that you already own, rather than paying for cloud services.
+4. **Control**: You have more control over",
+2,"What is quantisation in an LLM, and what is one advantage and disadvantage?",llama3.2:3b,32.122,75,160,"**Quantization in LLMs:**
+
+Quantization is a technique used to reduce the memory and computational requirements of a Large Language Model (LLM) by representing its weights and activations using fewer bits (e.g., 8-bit or 16-bit integers instead of 32-bit floating-point numbers). This is done by mapping the original values to a smaller range, while preserving the overall model performance.
+
+**Advantage:**
+
+One advantage of quantization is **memory reduction**. By reducing the number of bits used to represent model weights and activations, quantization can significantly reduce the memory footprint of the model, making it more suitable for deployment on devices with limited memory resources.
+
+**Disadvantage:**
+
+One disadvantage of quantization is **reduced precision**. Quantization can lead to a",
+2,"What is quantisation in an LLM, and what is one advantage and disadvantage?",qwen2.5:3b,14.4503,63,160,"Quantization in a Large Language Model (LLM) is a technique used to reduce the size of the model's parameters, making it more efficient in terms of memory and computation. Essentially, it's about converting the model's weights from a higher precision (like 32-bit floats) to a lower precision (like 8-bit integers).
+
+### One Advantage:
+**Advantage:** Reduced Memory Usage
+- **Example:** If a model originally uses 32-bit floats for its weights, which take up 4 bytes each, converting to 8-bit integers (1 byte each) can reduce the memory usage by 4 times. This makes the model smaller and easier to store and transfer.
+
+### One Disadvantage:
+**Disadvantage:** Potential Loss of Precision
+- **Example:**",

@@ -1,0 +1,37 @@
+[
+  {
+    "question": "What is retrieval-augmented generation and what are its main steps?",
+    "answer": "Retrieval-Augmented Generation (RAG) is a system that combines information retrieval with language generation. The main steps of RAG are:\n\n1. Loading source documents and splitting them into chunks.\n2. Converting chunks into embeddings and storing vectors in a vector database (as described in [Source: rag_architecture.txt]).\n3. When a user asks a question, embedding the query and retrieving relevant chunks from the vector database.\n4. The language model receives the question and retrieved context and generates a grounded response.\n\nThese steps are crucial for RAG's ability to provide accurate and relevant answers to user queries.",
+    "verification": "Verdict: SUPPORTED\n\nReason: The draft answer accurately paraphrases the main steps of RAG and is supported by the provided context.",
+    "sources": [
+      "ai_fundamentals.txt",
+      "evaluation_mlops.txt",
+      "rag_architecture.txt",
+      "vector_databases.txt"
+    ],
+    "latency_seconds": 33.084
+  },
+  {
+    "question": "What does ChromaDB store, and what metadata should be preserved?",
+    "answer": "According to the provided context, ChromaDB stores embeddings alongside text and metadata. The metadata that should be preserved is the source filename and page or chunk identifier.",
+    "verification": "Verdict: SUPPORTED\n\nReason: The draft answer accurately paraphrases the context, specifically referencing ChromaDB's storage of embeddings alongside text and metadata, and the preservation of source filename and page or chunk identifier.",
+    "sources": [
+      "evaluation_mlops.txt",
+      "rag_architecture.txt",
+      "vector_databases.txt"
+    ],
+    "latency_seconds": 3.19
+  },
+  {
+    "question": "How does LangGraph organize a multi-step workflow?",
+    "answer": "The provided documents do not contain enough information to answer the question about how LangGraph organizes a multi-step workflow.",
+    "verification": "Verdict: NOT SUPPORTED\nReason: The context does not provide information about how LangGraph organizes a multi-step workflow.",
+    "sources": [
+      "agent_orchestration.txt",
+      "evaluation_mlops.txt",
+      "rag_architecture.txt",
+      "vector_databases.txt"
+    ],
+    "latency_seconds": 2.326
+  }
+]

@@ -1,0 +1,7 @@
+RAG Evaluation and MLOps
+
+RAG evaluation considers retrieval quality and answer quality. Retrieval checks whether relevant context is returned. Answer checks include faithfulness to context, relevance to the question, and correctness.
+
+Ragas provides metrics for evaluating retrieval-augmented generation systems. Evaluation datasets should include questions, reference answers when available, and retrieved contexts. Automated scores should be reviewed with human judgement.
+
+MLflow can track experiments, parameters, metrics, and artifacts. Tracking chunk size, embedding model, top-k, latency, and evaluation scores makes experiments easier to compare and reproduce.

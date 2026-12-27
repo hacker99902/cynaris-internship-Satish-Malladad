@@ -1,0 +1,7 @@
+Agent Orchestration with LangGraph and CrewAI
+
+LangGraph models an application as a graph of stateful nodes and transitions. It is useful for defining predictable workflows such as retrieve, generate, verify, and return.
+
+CrewAI provides role-based agents and tasks that can collaborate on a bounded objective. Agents should have clear roles, limited responsibilities, and explicit inputs and outputs.
+
+An agent framework does not guarantee correctness. Multi-step workflows should use clear state, observable results, validation, and safe fallbacks. For a document assistant, retrieval and source-grounding should remain central.

@@ -1,0 +1,7 @@
+Query Verification and Latency Evaluation
+
+A query engine retrieves relevant nodes and uses a language model to formulate an answer. Each response should expose source filenames so a person can compare the answer with the original text.
+
+Latency is the elapsed wall-clock time between submitting a query and receiving the completed response. Measure each query separately and calculate the average across the same ten questions.
+
+Latency alone does not measure answer quality. A useful evaluation records the answer, source files, elapsed seconds, and a manual verification note. Check whether the answer is supported by the cited source text and note unsupported claims or missing information.

@@ -544,6 +544,120 @@ This document summarizes the weekly learning activities, practical exercises, an
 
 ---
 
+
+## Week 7 — Haystack and LlamaIndex
+
+**Project focus:** Explore document retrieval and question answering using Haystack, LlamaIndex, Ollama, LangChain, ChromaDB, LangGraph, CrewAI, and MLflow.
+
+### Day 1 — Haystack Pipeline Architecture
+
+**Focus:** Build a document-processing and question-answering pipeline with Haystack, then compare keyword-based and semantic retrieval.
+
+**Activities**
+- Load and process five sample PDF documents.
+- Split document content into chunks.
+- Build a BM25 retrieval pipeline and a dense-retrieval pipeline.
+- Run the same 10 questions through both retrieval approaches.
+- Compare retrieval using Precision@3 and save the comparison results.
+- Connect an extractive reader to the retrieval pipelines.
+
+**Observed execution:** The pipeline processed five PDFs and ran all 10 questions for both BM25 and dense retrieval. The reported mean Precision@3 was 0.333 for BM25 and 0.333 for dense retrieval.
+
+**Deliverables**
+- `W7D1_Haystack_Pipeline_Architecture/`
+- `outputs/retrieval_comparison.csv`
+- README instructions, self-review notes, and evidence folder.
+
+### Day 2 — Haystack Retrieval: BM25 and Dense Retrieval
+
+**Focus:** Compare lexical BM25 retrieval with embedding-based dense retrieval using a consistent set of questions.
+
+**Activities**
+- Prepare sample documents and a Haystack retrieval pipeline.
+- Configure BM25 and dense retrieval.
+- Run the same evaluation questions against both retrievers.
+- Collect retrieved documents and compare Precision@3.
+- Save the comparison results for review.
+
+**Deliverables**
+- `W7D2_Haystack_Retrieval_BM25_Dense/`
+- Retrieval comparison output and project documentation.
+
+**Validation note:** An updated `main.py` was provided to include retriever outputs in the Haystack pipeline result. A successful runtime result has not yet been recorded here.
+
+### Day 3 — LlamaIndex Document Indexing and Querying
+
+**Focus:** Index multiple documents and query them using LlamaIndex with local Ollama models.
+
+**Activities**
+- Load the sample source documents.
+- Split and index document content.
+- Build an in-memory vector index.
+- Configure a ChromaDB-backed vector index.
+- Use Ollama embeddings and a local chat model for querying.
+- Compare query execution across the index configurations.
+
+**Deliverables**
+- `W7D3_LlamaIndex_Document_Indexing_Querying/`
+- Query results, latency summary, README instructions, and evidence folder.
+
+**Validation note:** The initial run loaded five documents and built both indexes, but the local LLM encountered a memory-allocation error. An updated script was prepared with a smaller context window and output limit; a successful rerun has not yet been recorded here.
+
+### Day 4 —  LlamaIndex + Ollama — Local RAG
+
+**Focus:** Compare the response time and answer quality of two local language models using the same questions.
+
+**Activities**
+- Connect to the local Ollama API.
+- Compare `llama3.2:3b` and `qwen2.5:3b`.
+- Ask both models the same two questions.
+- Record response time, prompt token count, generated token count, and model responses.
+- Save the comparison in JSON and CSV formats.
+
+**Observed execution:** Both models answered both questions. The recorded total response time was approximately 35.58 seconds for Llama 3.2:3B and 54.13 seconds for Qwen 2.5:3B. These results are specific to this two-question test and do not establish that one model is always faster.
+
+**Deliverables**
+- `W7D4_Ollama_Local_LLM_Inference/`
+- `outputs/model_comparison.csv`
+- `outputs/model_comparison.json`
+- `outputs/run_summary.json`
+
+### Day 5 — Multi-Document RAG System
+
+**Focus:** Build a local multi-document RAG application with retrieval, answer generation, grounding verification, agent-based review, and experiment tracking.
+
+**Activities**
+- Load five `.txt` or `.md` source documents and split them into chunks.
+- Generate embeddings with Ollama and store them in ChromaDB.
+- Retrieve relevant chunks for user questions.
+- Generate context-grounded answers with a local Ollama model through LangChain.
+- Use LangGraph to organize the retrieve → generate → verify workflow.
+- Improve the grounding-verification prompt so supported paraphrases are accepted.
+- Add an optional CrewAI reviewer using the local Ollama model.
+- Track experiment parameters, latency, question count, and output artifacts with MLflow.
+- Save question results to `outputs/rag_results.json`.
+
+**Observed execution**
+- Five source documents were loaded and six chunks were prepared.
+- The three-question test produced `SUPPORTED` for the RAG architecture question, `SUPPORTED` for the ChromaDB metadata question, and `NOT SUPPORTED` for the LangGraph question because the source documents did not contain enough information.
+- The optional CrewAI reviewer was tested successfully with local `llama3.2:3b` through Ollama. No OpenAI API key was required after explicitly configuring CrewAI's LLM.
+- MLflow experiment tracking initialized and the results artifact was saved.
+
+**Deliverables**
+- `W7D5_Multi_Document_RAG_System/`
+- `src/rag_app.py` and `run.py`
+- `outputs/rag_results.json`
+- ChromaDB local index, MLflow tracking data, README instructions, self-review notes, and evidence folder.
+
+### Week 7 — Git Workflow and Review
+
+- Used the Week 7 feature branch: `feat/aiml-W7-Satish-Malladad`.
+- Organized the work into separate day folders, from `W7D1_Haystack_Pipeline_Architecture` through `W7D5_Multi_Document_RAG_System`.
+- Keep generated vector-store databases, MLflow local tracking data, virtual environments, and other runtime files out of source control unless explicitly required.
+- Complete the remaining runtime checks for W7D2 and W7D3, capture genuine execution evidence, update this README, and then prepare the Week 7 commits and pull request.
+
+---
+
 ## Updated Learning Summary
 
 - **Week 1:** Project setup, repository and codebase exploration, data-flow understanding, sample-data loading, and producing an initial application output.
@@ -552,6 +666,7 @@ This document summarizes the weekly learning activities, practical exercises, an
 - **Week 4:** Cross-validation, hyperparameter tuning, evaluation metrics, beginning the vector-memory enhancement, and packaging a model behind a FastAPI service.
 - **Week 5:** Local LLM inference with Ollama, prompt engineering, document embeddings, ChromaDB vector search, metadata filtering, PDF retrieval, and an interactive local PDF Q&A bot.
 - **Week 6:** LangChain prompt templates and chains, conversation memory, tools and ReAct agents, ChromaDB-based RAG, and an interactive document chatbot with source-page references.
+- **Week 7:** Haystack BM25 and dense retrieval, LlamaIndex document indexing, local Ollama model comparison, and a multi-document RAG workflow using LangChain, ChromaDB, LangGraph, CrewAI, and MLflow.
 
 ---
 

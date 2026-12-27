@@ -1,0 +1,7 @@
+LlamaIndex Fundamentals
+
+LlamaIndex is a framework for building applications that connect language models to external data. It provides tools for loading, parsing, indexing, and querying documents.
+
+A VectorStoreIndex stores document chunks as vector embeddings. During retrieval, a question is embedded and compared with stored vectors to find relevant chunks. A QueryEngine combines retrieval with a language model to produce an answer grounded in the retrieved context.
+
+A source document is the original file loaded into the index. Nodes are smaller pieces created from documents. Metadata can preserve filenames and other details so answers can be traced to their sources.

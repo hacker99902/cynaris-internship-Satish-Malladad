@@ -1,0 +1,7 @@
+Document Loading and Chunking
+
+LlamaIndex SimpleDirectoryReader can load supported files from a directory. It creates Document objects containing text and metadata such as the file name.
+
+Large documents are split into smaller nodes. Chunking helps retrieval because a relevant passage can be found without returning an entire long document. Chunk size and overlap affect retrieval quality: small chunks are focused, while overlap helps preserve context across boundaries.
+
+For a small document question-answering project, plain text files are easy to inspect and verify. Always keep the original source files so retrieved answers can be checked against them.

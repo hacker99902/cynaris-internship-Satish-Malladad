@@ -1,0 +1,7 @@
+Retrieval-Augmented Generation Architecture
+
+Retrieval-Augmented Generation, or RAG, combines information retrieval with language generation. A typical RAG system loads source documents, splits them into chunks, converts chunks into embeddings, and stores vectors in a vector database.
+
+When a user asks a question, the system embeds the query and retrieves relevant chunks. The language model receives the question and retrieved context and generates a grounded response. Source metadata should be preserved so users can trace information back to original documents.
+
+RAG can reduce unsupported answers by grounding generation in retrieved material, but retrieval errors and incomplete source documents can still lead to incorrect answers.

@@ -1,0 +1,7 @@
+Ollama Embeddings and Local Language Models
+
+Ollama can run language models and embedding models locally. An embedding model converts text into a numerical vector. Similar meanings can have vectors that are close in the embedding space.
+
+The embedding model used to index documents must also be used to embed queries. Changing the embedding model requires rebuilding the index so all vectors remain compatible.
+
+A local language model can answer questions using retrieved text. The model should be instructed to use the supplied context and to say when the answer is not present rather than inventing information.
