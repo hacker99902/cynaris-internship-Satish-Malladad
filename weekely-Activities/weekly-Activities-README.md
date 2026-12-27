@@ -323,16 +323,127 @@ This document summarizes the weekly learning activities, practical exercises, an
 
 **Deliverable specified in the portal:** `app.py` and `requirements.txt`, with the prediction and health endpoints tested.
 
+
 ---
 
-## Learning Summary
+## Week 5 — Local AI Assistant with Ollama and ChromaDB
 
-Across the first four weeks, the activities progress from project setup and data preparation to model development, evaluation, tuning, and serving.
+**Project:** AI Capstone — Local AI Assistant with Ollama  
+**Focus:** Run a local language model, apply prompt engineering, and build semantic document retrieval and PDF question answering with ChromaDB.
+
+### Day 1 — Running LLMs Locally with Ollama
+
+**Focus:** Set up Ollama and run a local language model from Python.
+
+**Activities**
+- Install and configure Ollama.
+- Pull and run the `llama3.2:3b` model.
+- Connect the local model to Python using LangChain.
+- Configure a custom system prompt.
+- Build an interactive command-line assistant that accepts user questions.
+- Maintain conversation history during the session.
+- Test the assistant and capture execution evidence.
+
+**Deliverables**
+- `W5D1_Ollama/main.py`
+- `W5D1_Ollama/requirements.txt`
+- README setup instructions and execution evidence.
+
+### Day 2 — Prompt Engineering and System Prompts with Ollama
+
+**Focus:** Control the assistant's behavior through a system prompt and test conversational responses.
+
+**Activities**
+- Configure a custom system prompt for the local assistant.
+- Use `llama3.2:3b` through Ollama.
+- Build an interactive conversation loop.
+- Test the assistant with different questions and prompts.
+- Record prompt-engineering observations.
+- Capture execution evidence.
+
+**Deliverables**
+- `W5D2_Prompt_Engineering_Ollama/main.py`
+- `W5D2_Prompt_Engineering_Ollama/requirements.txt`
+- `prompt_comparison_notes.md`
+- README documentation and execution evidence.
+
+### Day 3 — ChromaDB Vector Store Setup and Embedding Documents
+
+**Focus:** Store document embeddings and retrieve relevant information using vector similarity search.
+
+**Activities**
+- Install and configure ChromaDB.
+- Create a vector collection.
+- Add 20 sample documents with embeddings.
+- Perform similarity search and inspect the retrieved results.
+- Apply metadata filtering and verify the results.
+- Load and split PDF content into chunks.
+- Store PDF embeddings in ChromaDB.
+- Retrieve the top three relevant chunks and pass the context to Ollama for question answering.
+
+**Deliverables**
+- `W5D3_ChromaDB/main.py`
+- `W5D3_ChromaDB/requirements.txt`
+- Sample PDF in `documents/`
+- README documentation and execution evidence.
+
+### Day 4 — Semantic Search with ChromaDB
+
+**Focus:** Implement semantic search over embedded documents and use retrieved PDF context to answer questions.
+
+**Activities**
+- Create a ChromaDB collection and add 20 sample documents with embeddings.
+- Configure cosine similarity for vector search.
+- Retrieve the most relevant documents for a natural-language query.
+- Filter search results using document metadata.
+- Read a PDF and split its content into chunks.
+- Generate and store PDF embeddings in ChromaDB.
+- Retrieve the top three relevant chunks for a question.
+- Pass the retrieved context to the local Llama model and inspect the answer.
+
+**Deliverables**
+- `W5D4_Semantic_Search_ChromaDB/main.py`
+- `W5D4_Semantic_Search_ChromaDB/requirements.txt`
+- Sample AI/ML PDF in `documents/`
+- README documentation and execution evidence.
+
+### Day 5 — Local Q&A Bot: Ollama and ChromaDB
+
+**Focus:** Build an interactive local PDF question-answering application using retrieval-augmented generation (RAG).
+
+**Activities**
+- Configure Ollama with the `llama3.2:3b` chat model and `nomic-embed-text` embedding model.
+- Allow the user to select a PDF from the `documents/` folder.
+- Extract text from the PDF and split it into smaller chunks.
+- Generate embeddings and store the chunks in ChromaDB.
+- Retrieve the top three relevant chunks for each user question.
+- Pass the retrieved context to Llama 3.2 to generate an answer.
+- Display source document and page references with the answer.
+- Test the interactive question-answering flow and capture evidence.
+
+**Deliverables**
+- `W5D5_Local_QA_Bot/main.py`
+- `W5D5_Local_QA_Bot/requirements.txt`
+- Sample AI/ML PDF in `documents/`
+- README documentation and execution evidence.
+
+### Week 5 — Git Workflow and Review
+
+- Used the Week 5 feature branch: `feat/aiml-W5-Satish-Malladad`.
+- Organized the work into separate day folders, from `W5D1_Ollama` through `W5D5_Local_QA_Bot`.
+- Prepared two descriptive commits per day: one for implementation and one for documentation/evidence.
+- Pushed the branch and used pull requests for review and merging.
+- Kept generated ChromaDB storage files and other local runtime data out of source control.
+
+---
+
+## Updated Learning Summary
 
 - **Week 1:** Project setup, repository and codebase exploration, data-flow understanding, sample-data loading, and producing an initial application output.
 - **Week 2:** Exploratory data analysis, missing-value handling, feature engineering, scaling, and assembling an end-to-end preprocessing pipeline.
 - **Week 3:** Baseline model training, classification and scoring, decision-tree interpretability, best-model selection, and planning a vector-memory enhancement.
 - **Week 4:** Cross-validation, hyperparameter tuning, evaluation metrics, beginning the vector-memory enhancement, and packaging a model behind a FastAPI service.
+- **Week 5:** Local LLM inference with Ollama, prompt engineering, document embeddings, ChromaDB vector search, metadata filtering, PDF retrieval, and an interactive local PDF Q&A bot.
 
 ---
 
