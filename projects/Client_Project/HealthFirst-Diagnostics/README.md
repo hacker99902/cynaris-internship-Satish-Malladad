@@ -1,16 +1,24 @@
-# HealthFirst Diagnostics -- Medical Audio Transcription and SOAP Generation
+# HealthFirst Diagnostics -- Medical Audio Transcription and Offline SOAP Generation
 
-An AI-powered medical audio processing pipeline built using **OpenAI
-Whisper, PyTorch, LangChain, and Groq**.
+An AI-powered medical audio processing pipeline built using **Python,
+OpenAI Whisper, PyTorch, and JiWER**.
 
 The system converts medical audio recordings into text, cleans selected
-medical terminology, generates structured SOAP notes, and evaluates
-transcription performance using Word Error Rate (WER).
-
-## 1. Project Overview
+medical terminology, generates structured SOAP notes using an **offline
+rule-based formatter**, and evaluates transcription performance using
+Word Error Rate (WER).
 
 This project was developed as part of the Cynaris Solutions AI/ML
 internship client project for HealthFirst Diagnostics.
+
+> **Current implementation:** SOAP note generation is performed locally
+> by a deterministic Python formatter. Groq and LangChain were used in
+> earlier project iterations but are not required by the current SOAP
+> workflow.
+
+------------------------------------------------------------------------
+
+## 1. Project Overview
 
 The objective is to develop a medical audio documentation pipeline that:
 
@@ -19,10 +27,14 @@ The objective is to develop a medical audio documentation pipeline that:
 -   Expands commonly used medical abbreviations.
 -   Corrects selected medical spelling errors.
 -   Converts cleaned transcripts into structured SOAP notes using an
-    LLM.
--   Evaluates transcription accuracy against supplied spoken reference
+    offline formatter.
+-   Evaluates transcription accuracy against supplied reference
     transcripts.
--   Provides a command-line interface for processing audio recordings.
+-   Provides a command-line interface for individual and batch audio
+    processing.
+
+The application is a prototype for documentation support. It is not a
+diagnostic system and does not replace qualified clinical review.
 
 ## 2. Key Features
 
@@ -31,8 +43,8 @@ The objective is to develop a medical audio documentation pipeline that:
 -   **Medical Audio Transcription:** Converts audio recordings into text
     using OpenAI Whisper.
 -   **Batch Processing:** Processes multiple audio files automatically.
--   **CPU and GPU Support:** Automatically detects CUDA availability and
-    supports CPU fallback.
+-   **CPU and GPU Support:** Supports CPU execution and CUDA
+    acceleration when compatible hardware and PyTorch are available.
 -   **Raw and Cleaned Transcripts:** Saves transcription outputs
     separately.
 -   **WER Evaluation:** Calculates Word Error Rate using JiWER.
@@ -43,74 +55,87 @@ The objective is to develop a medical audio documentation pipeline that:
 
 ### Week 3 -- Medical Term Cleaning
 
--   **Abbreviation Expansion:** Expands abbreviations such as BP, HR,
-    SOB, HTN, and H/O.
+-   **Abbreviation Expansion:** Expands selected abbreviations such as
+    BP, HR, RR, SOB, HTN, DM, and H/O.
 -   **Medical Spelling Correction:** Corrects selected known spelling
     errors.
 -   **Terminology Normalization:** Handles selected medical terminology
     variations.
 -   **Rule-Based Processing:** Uses Python regular expressions and
     predefined correction dictionaries.
--   **Raw Transcript Preservation:** Keeps original transcription
+-   **Raw Transcript Preservation:** Keeps the original transcript
     separate from cleaned output.
 
 ### Week 4 -- SOAP Note Formatter Development
 
--   **LLM-Based SOAP Formatting:** Uses Groq through LangChain.
--   **Structured Documentation:** Organizes information into Subjective,
-    Objective, Assessment, and Plan.
--   **Prompt Engineering:** Uses instructions to preserve information
-    from the cleaned transcript.
--   **Hallucination Prevention:** Instructs the model not to invent
-    diagnoses, treatments, measurements, or missing information.
--   **Missing Information Handling:** Uses "Not mentioned" when
-    information is unavailable.
--   **Batch SOAP Processing:** Generates SOAP notes for multiple
-    recordings.
+The initial project iteration used Groq through LangChain for LLM-based
+SOAP formatting. The current implementation has been changed to an
+offline rule-based formatter.
+
+-   **Offline SOAP Formatting:** Uses Python rules to organize
+    transcript content.
+-   **Structured Documentation:** Produces Subjective, Objective,
+    Assessment, and Plan sections.
+-   **Missing Information Handling:** Uses `Not mentioned` when
+    information is unavailable in the transcript.
+-   **No Groq Dependency:** The current SOAP formatter does not require
+    a Groq API key or LangChain API call.
+-   **Batch Compatibility:** SOAP notes are generated as part of the
+    single-file and batch CLI pipeline.
 -   **Output Management:** Stores SOAP notes separately from
     transcripts.
+
+The formatter is deterministic, but complex or mixed clinical sentences
+may be classified incorrectly. Generated notes require human review.
 
 ### Week 5 -- Testing and Integration
 
 -   Unit tests for medical text cleaning.
--   SOAP formatter validation and response-handling tests.
--   Pipeline integration tests using mocked services.
--   Regression testing with 15 automated tests passing.
+-   SOAP formatter tests.
+-   Pipeline integration tests.
+-   Input validation and error handling.
 -   Real audio end-to-end pipeline verification.
--   Batch SOAP generation verification for 10 recordings.
--   Input validation and error-handling tests.
+-   Batch SOAP generation verification.
 
 ### Week 6 -- Neutral-Prompt Transcription Evaluation
 
--   Re-ran batch transcription for 10 recordings using the Whisper
-    `small.en` model.
--   Used a neutral medical prompt without recording-specific clinical
-    details.
--   Added strict batch evaluation with per-recording and corpus-level
-    raw and normalized WER.
+-   Evaluated 10 supplied recordings using the Whisper `small.en` model.
+-   Used the recorded neutral medical prompt experiment.
+-   Calculated per-recording and corpus-level raw and normalized WER.
 -   Saved experiment-specific CSV results and JSON metadata.
 -   Preserved raw transcription outputs for reproducible evaluation.
--   Achieved a raw corpus WER of 7.77% and normalized corpus WER of
-    5.36% on the 10-recording development dataset.
--   All 10 recordings achieved an individual raw WER below the 15%
-    acceptance threshold.
+-   Achieved corpus raw WER of **7.767%** and corpus normalized WER of
+    **5.3571%** on the supplied development dataset.
+-   All 10 recordings achieved individual raw WER below the 15%
+    threshold.
+
+### Week 8 -- Final CLI and Offline SOAP Verification
+
+-   Verified single-recording CLI processing.
+-   Verified batch CLI processing on 10 supplied audio recordings.
+-   Confirmed 10 successful recordings and 0 failures.
+-   Verified generation of 10 raw transcripts, 10 cleaned transcripts,
+    and 10 SOAP notes.
+-   Verified the custom `--output-dir` option with a single-file run.
+-   Confirmed that the current SOAP formatter runs without a Groq API
+    call.
+-   Latest regression test result: **21 passed**.
 
 ## 3. Technology Stack
 
   Component                 Technology
-  ------------------------- -----------------------------
+  ------------------------- ----------------------------------------------------
   Programming Language      Python
   Speech Recognition        OpenAI Whisper
   Deep Learning Framework   PyTorch
   Audio Processing          FFmpeg
   Medical Text Cleaning     Python, Regular Expressions
-  LLM Integration           LangChain
-  LLM Provider              Groq
-  SOAP Generation Model     openai/gpt-oss-120b
+  SOAP Generation           Offline rule-based Python formatter
   Evaluation                JiWER
-  Configuration             python-dotenv
+  Configuration             python-dotenv, where used by project configuration
   Hardware Acceleration     CPU / CUDA-enabled GPU
   Automated Testing         pytest
+  Interface                 Command-Line Interface (CLI)
 
 ## 4. Hardware Compatibility
 
@@ -123,34 +148,37 @@ The application supports:
 Processing speed depends on the selected Whisper model and available
 hardware resources.
 
-The transcription component runs locally. The Groq-powered SOAP
-formatting component requires an internet connection and a configured
-Groq API key.
+Whisper transcription runs locally after the required model files are
+available. The first model download may require internet access. The
+current SOAP formatting stage is offline and does not require Groq
+credentials.
+
+A fully network-disconnected end-to-end execution has not been
+separately certified.
 
 ## 5. Project Structure
 
 ``` text
 HealthFirst-Diagnostics/
-│
 ├── data/
 │   ├── audio/
 │   └── reference_transcripts/
-│
-├── models/
-│
-├── notebooks/
-│
-├── outputs/
-│   ├── transcripts/
-│   ├── soap_notes/
-│   ├── evaluation_spoken_only.csv
-│   ├── batch_soap_summary.csv
-│   └── batch_soap_formatter_summary.csv
-│
+├── docs/
+│   └── week7/
+│       └── CRITERIA_AND_GAP_REPORT.md
 ├── final_results/
+│   ├── batch_summary.csv
 │   ├── transcripts/
+│   │   ├── *_raw.txt
+│   │   └── *_cleaned.txt
 │   └── soap_notes/
-│
+│       └── *_soap.txt
+├── models/
+├── notebooks/
+├── outputs/
+│   ├── held_out_synthetic/
+│   ├── week6/
+│   └── other experiment outputs
 ├── src/
 │   ├── audio_loader.py
 │   ├── transcriber.py
@@ -163,19 +191,21 @@ HealthFirst-Diagnostics/
 │   ├── batch_soap_processing.py
 │   ├── batch_soap_formatter.py
 │   └── evaluate_synthetic.py
-│
 ├── tests/
 │   ├── conftest.py
 │   ├── test_medical_cleaner.py
 │   ├── test_soap_formatter.py
 │   └── test_pipeline.py
-│
 ├── main.py
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
-└── README.md
+├── README.md
+└── FINAL_PROJECT_SUBMISSION.md
 ```
+
+The tree shows the principal project files. Retained experiment outputs
+and optional folders may contain additional files.
 
 ## 6. Installation and Setup
 
@@ -196,7 +226,7 @@ Activate it:
 
 **Windows:**
 
-``` bash
+``` powershell
 venv\Scripts\activate
 ```
 
@@ -232,17 +262,15 @@ Official instructions:
 
 https://pytorch.org/get-started/locally/
 
-### 6.5 Configure Groq API Key
+### 6.5 API Configuration
 
-Create a `.env` file in the project root:
+The current offline SOAP formatter does **not** require a Groq API key.
+Earlier versions used Groq and LangChain, but those are not part of the
+current SOAP generation path.
 
-``` env
-GROQ_API_KEY=your_groq_api_key_here
-```
-
-The application loads the API key using python-dotenv.
-
-Never commit `.env` or expose API credentials publicly.
+Do not commit `.env` files or expose API credentials. If other optional
+project components require environment variables, configure them locally
+and follow their respective instructions.
 
 ## 7. Usage
 
@@ -254,103 +282,115 @@ Place medical audio files inside:
 data/audio/
 ```
 
-Supported formats include MP3, WAV, M4A, FLAC, and OGG.
+The CLI supports these extensions:
 
-### 7.2 Run Batch Transcription
+`.wav`, `.mp3`, `.m4a`, `.flac`, `.ogg`, `.webm`, `.mpeg`, `.mpga`
+
+### 7.2 Run the Command-Line Interface
+
+Display available options:
 
 ``` bash
-python -m src.batch_transcription
+python main.py --help
 ```
 
-This generates raw and cleaned transcripts for available audio
-recordings.
+### 7.3 Process a Single Audio Recording
 
-### 7.3 Run WER Evaluation
+``` bash
+python main.py data/audio/aiml_medical_audio_01.mp3 \
+  --model small \
+  --output-dir outputs/single_run
+```
+
+This executes:
+
+1.  Local Whisper transcription.
+2.  Medical terminology cleaning.
+3.  Offline SOAP note formatting.
+4.  Saving raw transcript, cleaned transcript, and SOAP note.
+
+Generated files:
+
+``` text
+outputs/single_run/
+├── transcripts/
+│   ├── aiml_medical_audio_01_raw.txt
+│   └── aiml_medical_audio_01_cleaned.txt
+└── soap_notes/
+    └── aiml_medical_audio_01_soap.txt
+```
+
+### 7.4 Run Batch Audio-to-SOAP Processing
+
+``` bash
+python main.py --batch \
+  --audio-dir data/audio \
+  --model small \
+  --output-dir final_results
+```
+
+This performs the complete workflow for each supported audio file:
+
+1.  Transcribes audio using Whisper.
+2.  Cleans selected medical terminology.
+3.  Generates a SOAP note using the offline formatter.
+4.  Saves raw and cleaned transcripts.
+5.  Saves the SOAP note.
+6.  Writes `batch_summary.csv`.
+
+The verified Week 8 batch run processed 10 recordings successfully with
+0 failures.
+
+### 7.5 Choose a Different Output Directory
+
+The `--output-dir` option controls where the pipeline saves its outputs.
+
+Example:
+
+``` bash
+python main.py data/audio/aiml_medical_audio_01.mp3 \
+  --model small \
+  --output-dir outputs/custom_run
+```
+
+### 7.6 Run WER Evaluation
+
+The project includes batch evaluation code:
 
 ``` bash
 python -m src.batch_evaluation
 ```
 
-The evaluation report is saved in:
-
-``` text
-outputs/evaluation_spoken_only.csv
-```
-
-### 7.4 Run Complete Medical Audio-to-SOAP Pipeline
+The Week 6 evaluation can be reproduced with the recorded experiment
+arguments:
 
 ``` bash
-python -m src.batch_soap_processing
+python -m src.batch_evaluation \
+  --model small.en \
+  --prompt neutral_medical \
+  --dataset-version client-pack-v1 \
+  --expected-count 10
 ```
 
-This performs the complete workflow:
-
-1.  Transcribes audio using Whisper.
-2.  Cleans selected medical terminology.
-3.  Generates SOAP notes using Groq.
-4.  Saves raw transcripts, cleaned transcripts, and SOAP notes.
-5.  Generates a batch processing summary.
-
-SOAP notes are saved in:
+The saved Week 6 evidence is located at:
 
 ``` text
-outputs/soap_notes/
+outputs/week6/neutral_prompt_20261224T143505Z_07ed7f/
+├── experiment_metadata.json
+└── wer_results.csv
 ```
 
-### 7.5 Regenerate SOAP Notes Without Running Whisper Again
+### 7.7 Run the Automated Tests
 
 ``` bash
-python -m src.batch_soap_formatter
+pytest -q
 ```
 
-This reads existing cleaned transcripts and generates SOAP notes using
-Groq.
-
-It is useful when modifying SOAP prompts or formatting rules because it
-avoids repeating audio transcription.
-
-The summary is saved as:
+Latest reported result:
 
 ``` text
-outputs/batch_soap_formatter_summary.csv
+21 passed in 40.10s
 ```
-
-### 7.6 Process a Single Audio Recording
-
-``` bash
-python main.py data/audio/aiml_medical_audio_01.mp3 --model base
-```
-
-This executes the individual audio-to-SOAP pipeline and saves the
-generated outputs.
-
-### 7.7 Run the Command-Line Interface
-
-Display available options:
-
-```bash
-python main.py --help
-```
-
-Process one recording:
-
-```bash
-python main.py data/audio/aiml_medical_audio_01.mp3 --model small
-```
-
-The verified single-recording execution completed transcription, medical terminology cleaning, SOAP generation, and output saving.
-
-Batch-process the additional synthetic recordings:
-
-```bash
-python main.py --batch \\
-  --audio-dir data/held_out_synthetic/audio \\
-  --model small \\
-  --output-dir outputs/held_out_synthetic
-```
-
-The verified batch execution processed 10 recordings successfully, with 0 failures.
-
 
 ## 8. System Workflow
 
@@ -375,10 +415,7 @@ The verified batch execution processed 10 recordings successfully, with 0 failur
            Cleaned Transcript
                    |
                    v
-          Groq LLM via LangChain
-                   |
-                   v
-              SOAP Formatter
+        Offline SOAP Formatter
                    |
                    v
                 SOAP Note
@@ -394,13 +431,15 @@ The verified batch execution processed 10 recordings successfully, with 0 failur
   ----------------------------------- -----------------------------------
   Subjective                          Patient-reported symptoms,
                                       complaints, and relevant history
+                                      stated in the transcript
 
   Objective                           Explicitly documented measurements,
                                       examination findings, and test
                                       results
 
-  Assessment                          Diagnoses or clinical impressions
-                                      explicitly stated by the clinician
+  Assessment                          Clinical assessments or impressions
+                                      explicitly present in the
+                                      transcript
 
   Plan                                Explicitly documented treatments,
                                       medications, investigations, and
@@ -410,8 +449,8 @@ The verified batch execution processed 10 recordings successfully, with 0 failur
 If a section has no supported information in the transcript, the
 formatter uses **Not mentioned**.
 
-The formatter is instructed not to infer missing diagnoses,
-measurements, medications, or treatment plans.
+The rule-based formatter does not guarantee correct classification of
+every sentence. Human review is required.
 
 ## 9. Medical Text Cleaning
 
@@ -448,19 +487,15 @@ facts.
 
 ### 10.1 Evaluation Dataset
 
-The Week 6 evaluation used 10 medical audio recordings and their
-corresponding generated spoken reference transcripts.
+The Week 6 evaluation used 10 supplied medical audio recordings and
+their corresponding reference transcripts.
 
-The spoken references were generated from the supplied clinical
-reference data. They have not been independently human-verified against
-every audio recording; this is a limitation when interpreting the WER
-results. The evaluation report contains per-recording error counts and
-WER values.
+The reference transcripts have not been independently human-verified
+against every audio recording. This is a limitation when interpreting
+the WER results.
 
-These results describe the evaluated recordings. A separate
-independently reserved held-out test set has not been established or
-documented, so the results should not be interpreted as independent
-held-out test performance.
+The supplied dataset is a development dataset. It is not an
+independently reserved held-out clinical test set.
 
 ### 10.2 Word Error Rate (WER)
 
@@ -483,28 +518,20 @@ Where:
 
 ### 10.3 Raw and Normalized WER
 
-The project reports two metrics:
+**Raw WER** - Compares the original Whisper transcription with the
+reference transcript. - Preserves original textual differences. - Used
+as the primary individual-recording acceptance metric.
 
-**Raw WER**
-
--   Compares the original Whisper transcription with the reference
-    transcript.
--   Preserves original textual differences.
--   Used as the primary transcription acceptance metric.
-
-**Normalized WER**
-
--   Compares transcripts after selected text normalization.
--   Accounts for selected formatting, spelling, and representation
-    differences.
--   Used as a supplementary diagnostic metric.
+**Normalized WER** - Compares transcripts after selected text
+normalization. - Accounts for selected formatting and representation
+differences. - Used as a supplementary diagnostic metric.
 
 Normalized WER does not replace raw WER.
 
 ### 10.4 Corpus-Level Calculation
 
-Corpus WER is calculated by aggregating the error counts and reference
-word counts across all recordings.
+Corpus WER aggregates error counts and reference word counts across all
+recordings.
 
 ``` text
 Corpus WER =
@@ -513,122 +540,39 @@ Corpus WER =
                   Total Reference Words
 ```
 
-This is not the simple arithmetic average of the individual recording
-WER percentages.
+This is not the simple arithmetic average of individual recording WER
+percentages.
 
 ## 11. Quantitative Evaluation Results
 
-### 11.1 Earlier Evaluation Results (Historical)
+### 11.1 Week 6 -- Final Development Dataset Evaluation
 
-The figures in this subsection are from an earlier evaluation run and
-are retained as historical results. The final Week 6 acceptance results
-are reported in Section 11.4.
-
-### 11.1 Overall Transcription Performance
-
-The following results are taken from
-`outputs/evaluation_spoken_only.csv`.
-
-  Metric                            Result
-  ---------------------------- -----------
-  Total Audio Recordings                10
-  Raw Reference Words                  307
-  Raw Substitutions                     17
-  Raw Deletions                          2
-  Raw Insertions                         3
-  Total Raw Word Errors                 22
-  Raw Corpus WER                 **7.17%**
-  Normalized Reference Words           334
-  Normalized Word Errors                14
-  Normalized Corpus WER          **4.19%**
-  Client Acceptance Target       Below 15%
-  Overall Corpus Target            **Met**
-
-**Result:** The raw corpus WER of 7.17% is below the client acceptance
-target of 15%.
-
-The normalized corpus WER of 4.19% provides supplementary evidence of
-performance after selected text normalization.
-
-### 11.2 Per-Recording Evaluation Results
-
-  Recording            Raw WER   Normalized WER
-  ---------------- ----------- ----------------
-  Audio 01               6.67%           11.76%
-  Audio 02              13.33%            0.00%
-  Audio 03               3.23%            2.86%
-  Audio 04               5.88%            5.56%
-  Audio 05              16.13%            0.00%
-  Audio 06               3.45%            3.23%
-  Audio 07               0.00%            0.00%
-  Audio 08              10.00%            9.38%
-  Audio 09               9.38%            5.88%
-  Audio 10               3.23%            2.86%
-  **Corpus WER**     **7.17%**        **4.19%**
-
-**Observation:** Recording 05 has a raw WER of 16.13%, exceeding the 15%
-target at the individual recording level. The aggregate corpus WER still
-meets the overall target.
-
-Recording-level variation demonstrates that transcription performance is
-not identical across all audio samples.
-
-### 11.3 Model Performance Discussion
-
-The Whisper transcription pipeline achieved a raw corpus WER of 7.17%
-across the 10 evaluated recordings.
-
-This indicates that the system performed well against the verified
-spoken references in this evaluation set.
-
-However, the results also show limitations:
-
--   Individual recording performance varies.
--   Recording 05 has a raw WER above the target.
--   Specialized medical vocabulary can be difficult to recognize
-    accurately.
--   Recognition of numbers, units, abbreviations, and incomplete phrases
-    can affect transcription quality.
--   Normalization can reduce measured WER without necessarily improving
-    the underlying audio recognition.
-
-The results demonstrate performance on the evaluated dataset only. They
-do not establish generalization to all speakers, accents, recording
-devices, or clinical environments.
-
-### 11.4 Week 6 -- Final Medical-Prompt Evaluation
-
-Week 6 evaluated the Whisper `small.en` model on the 10 supplied medical
-audio recordings. The final transcription configuration used a medical
-vocabulary prompt and decoding settings intended to preserve spoken
-wording, numbers, and measurement units.
+The final Week 6 evaluation used the Whisper `small.en` model on 10
+supplied medical audio recordings.
 
 **Experiment settings**
 
-  Setting                      Value
-  ---------------------------- -----------------------------------
-  Whisper Model                `small.en`
-  Language                     English
-  Prompt Strategy              Medical vocabulary prompt
-  Temperature                  0
-  Beam Size                    5
-  Condition on Previous Text   False
-  Dataset Label                `client-pack-v1`
-  Recordings Evaluated         10
-  Primary Metric               Individual Raw WER
-  Supplementary Metrics        Corpus Raw WER and Normalized WER
+  Setting                 Value
+  ----------------------- -----------------------------------
+  Whisper Model           `small.en`
+  Language                English
+  Prompt Strategy         Neutral medical prompt
+  Dataset Label           `client-pack-v1`
+  Recordings Evaluated    10
+  Primary Metric          Individual Raw WER
+  Supplementary Metrics   Corpus Raw WER and Normalized WER
 
 **Overall Week 6 results**
 
-  Metric                                  Result
-  ---------------------------------- -----------
-  Recordings Evaluated                        10
-  Individual Recordings Passing        **10/10**
-  Individual Recordings Failing            **0**
-  Corpus Raw WER                       **7.77%**
-  Corpus Normalized WER                **5.36%**
-  Individual Acceptance Target         Below 15%
-  Individual Recording Requirement       **Met**
+  Metric                                                        Result
+  ---------------------------------- ---------------------------------
+  Recordings Evaluated                                              10
+  Individual Recordings Passing                                  10/10
+  Individual Recordings Failing                                      0
+  Corpus Raw WER                                                7.767%
+  Corpus Normalized WER                                        5.3571%
+  Individual Acceptance Target                               Below 15%
+  Individual Recording Requirement     Met on this development dataset
 
 **Per-recording results**
 
@@ -645,19 +589,8 @@ wording, numbers, and measurement units.
   Audio 09        3.23%            3.03% PASS
   Audio 10        0.00%            0.00% PASS
 
-All 10 recordings achieved an individual raw WER below 15%. Recording 02
-was re-transcribed using the improved medical vocabulary prompt and
-decoding configuration; its raw WER decreased from 20.00% to 10.00%.
-
-Corpus WER is reported as a supplementary aggregate metric. It does not
-replace the individual recording acceptance requirement. Normalized WER
-is also supplementary and does not replace raw WER.
-
-**Reproducing the evaluation**
-
-``` bash
-python -m src.batch_evaluation --model small.en --prompt neutral_medical --dataset-version client-pack-v1 --expected-count 10
-```
+All 10 recordings achieved individual raw WER below 15% in this
+evaluation.
 
 **Evidence location**
 
@@ -667,163 +600,126 @@ outputs/week6/neutral_prompt_20261224T143505Z_07ed7f/
 └── wer_results.csv
 ```
 
-The evaluation reads the saved raw hypotheses from:
+The metadata identifies the dataset as a development dataset and records
+that it is not an independent held-out test set.
 
-``` text
-outputs/week6/neutral_prompt_transcripts/
-```
+### 11.2 Additional Synthetic Audio Evaluation
 
-The Week 6 metadata identifies the dataset as a development dataset and
-records that it is not an independent held-out test set.
-
-**Acceptance assessment and limitations**
-
--   All 10 evaluated recordings achieved raw WER below 15%.
--   The evaluation used the supplied development dataset, not an
-    independently reserved held-out test set.
--   The generated spoken reference transcripts have not been
-    independently human-verified against every recording.
--   WER measures textual differences and does not establish clinical
-    accuracy.
--   Raw transcripts were retained; the reference transcripts were not
-    changed to improve the final evaluation score.
--   Normalized WER is a supplementary diagnostic measure and must not be
-    used to conceal raw transcription errors.
-
-These results describe performance on the 10 supplied development
-recordings only. They do not establish performance on unseen speakers,
-accents, recording devices, or clinical environments.
-
-
-
-### 11.5 Additional Synthetic Audio Evaluation
-
-An additional evaluation was conducted using 10 medical dictation audio recordings generated with ElevenLabs. Each audio file was compared with its corresponding reference transcript.
-
-This evaluation is separate from the Week 6 client-provided development dataset.
+An additional evaluation used 10 medical dictation recordings generated
+with ElevenLabs.
 
 **Evaluation configuration**
 
-| Setting | Value |
-|---|---|
-| Audio recordings | 10 |
-| Audio source | ElevenLabs-generated synthetic speech |
-| Whisper model | `small` |
-| Primary metric | Individual raw WER |
-| Acceptance threshold | Below 15% |
+  Setting                Value
+  ---------------------- ---------------------------------------
+  Audio Recordings       10
+  Audio Source           ElevenLabs-generated synthetic speech
+  Whisper Model          `small`
+  Primary Metric         Individual Raw WER
+  Acceptance Threshold   Below 15%
 
 **Per-recording results**
 
-| Recording | Raw WER | Result |
-|---|---:|---|
-| heldout_01 | 2.99% | PASS |
-| heldout_02 | 8.06% | PASS |
-| heldout_03 | 10.17% | PASS |
-| heldout_04 | 5.00% | PASS |
-| heldout_05 | 9.26% | PASS |
-| heldout_06 | 12.28% | PASS |
-| heldout_07 | 10.00% | PASS |
-| heldout_08 | 9.84% | PASS |
-| heldout_09 | 8.47% | PASS |
-| heldout_10 | 6.45% | PASS |
+  Recording      Raw WER Result
+  ------------ --------- --------
+  heldout_01       2.99% PASS
+  heldout_02       8.06% PASS
+  heldout_03      10.17% PASS
+  heldout_04       5.00% PASS
+  heldout_05       9.26% PASS
+  heldout_06      12.28% PASS
+  heldout_07      10.00% PASS
+  heldout_08       9.84% PASS
+  heldout_09       8.47% PASS
+  heldout_10       6.45% PASS
 
 **Overall synthetic evaluation results**
 
-| Metric | Result |
-|---|---:|
-| Recordings evaluated | 10 |
-| Individual recordings passing | 10/10 |
-| Individual recordings failing | 0 |
-| Corpus raw WER | 8.12% |
-| Individual raw WER target | Below 15% |
-| Synthetic evaluation result | All individual targets met |
-
-All 10 synthetic recordings achieved an individual raw WER below 15%.
-
-**Reproducing the synthetic evaluation**
-
-```bash
-python -m src.evaluate_synthetic
-```
+  Metric                               Result
+  ------------------------------- -----------
+  Recordings Evaluated                     10
+  Individual Recordings Passing         10/10
+  Individual Recordings Failing             0
+  Corpus Raw WER                        8.12%
+  Individual Raw WER Target         Below 15%
 
 **Evidence files**
 
-```text
+``` text
 src/evaluate_synthetic.py
 outputs/held_out_synthetic/
 ├── synthetic_wer_results.csv
-├── synthetic_evaluation_metadata.json
-├── transcripts/
-└── soap_notes/
+└── synthetic_evaluation_metadata.json
 ```
 
-**Dataset classification and limitations**
+The recordings were generated synthetically. They are not independently
+collected real-world clinical recordings and must not be represented as
+independent clinical validation or as a genuine real-world held-out
+clinical test set.
 
-The 10 additional recordings were generated synthetically using ElevenLabs from prepared medical dictation scripts. They are separate from the client-provided development recordings, but they are not independently collected real-world clinical recordings.
+### 11.3 Evaluation Limitations
 
-These results provide supplementary evidence of transcription performance on generated speech. They must not be represented as independent clinical validation or as a genuine independent real-world held-out test set. Evaluation on a separately collected and independently verified clinical test dataset remains necessary.
-
-WER measures textual differences and does not establish medical correctness.
+-   The supplied Week 6 dataset is a development dataset.
+-   The additional ElevenLabs recordings use synthetic speech.
+-   Reference transcripts require human verification against the
+    corresponding audio.
+-   WER measures textual differences and does not establish medical
+    correctness.
+-   Results on these recordings do not establish performance on unseen
+    speakers, accents, recording devices, or clinical environments.
+-   Independent real-world clinical held-out evaluation remains pending.
 
 ## 12. SOAP Generation and Testing Results
 
 ### 12.1 SOAP Batch Processing
 
-The SOAP formatter was tested using 10 existing cleaned transcripts.
+The current offline SOAP formatter is integrated into the CLI pipeline.
 
-  Metric                                                           Result
-  ----------------------------- -----------------------------------------
-  Total Transcripts                                                    10
-  Successful SOAP Generations                                          10
-  Failed SOAP Generations                                               0
-  Output Format                   Subjective, Objective, Assessment, Plan
+The verified Week 8 batch run produced:
 
-All 10 transcripts were successfully processed by the SOAP formatter.
+  Metric                            Result
+  ------------------------------- --------
+  Audio recordings processed            10
+  Successful processing runs            10
+  Failed processing runs                 0
+  Raw transcripts generated             10
+  Cleaned transcripts generated         10
+  SOAP notes generated                  10
 
-This measures successful processing, not independent clinical accuracy.
+The generated files are stored in `final_results/`.
+
+This verifies successful processing and file generation, not independent
+clinical accuracy of the notes.
 
 ### 12.2 Automated Testing
 
-The automated regression test suite was executed using pytest.
-
-  -----------------------------------------------------------------------
-  Test Category                       Coverage
-  ----------------------------------- -----------------------------------
-  Medical Cleaner                     Abbreviation expansion, terminology
-                                      correction, whitespace and input
-                                      validation
-
-  SOAP Formatter                      API key validation, input
-                                      validation and response handling
-
-  Pipeline Integration                Mocked transcription and SOAP
-                                      generation, output saving and
-                                      missing audio handling
-  -----------------------------------------------------------------------
-
-**Regression test result:**
+The latest automated regression test suite result:
 
 ``` text
-15 passed
+21 passed in 40.10s
 ```
 
-### 12.3 End-to-End Verification
+Tests cover medical text cleaning, SOAP formatting, and pipeline
+behavior.
 
-The complete pipeline was also tested using a real medical audio
-recording.
+### 12.3 End-to-End CLI Verification
+
+The current pipeline was exercised with a medical audio recording and
+through batch processing.
 
 Verified stages:
 
 1.  Whisper transcription.
 2.  Medical terminology cleaning.
-3.  SOAP note generation using Groq.
+3.  Offline SOAP note formatting.
 4.  Saving raw transcript, cleaned transcript, and SOAP note.
+5.  Batch summary generation.
 
-The end-to-end run completed successfully.
+A separate single-file run verified the custom output-directory option.
 
-The automated integration tests use mocked external services where
-appropriate. They do not independently establish the accuracy of real
-Whisper or Groq outputs.
+The offline SOAP formatter does not require a Groq API key. However, the
+API-key-unset test does not by itself prove that all application
+components have been tested with all network access physically disabled.
 
 ## 13. Model and System Limitations
 
@@ -837,11 +733,9 @@ Whisper or Groq outputs.
     transcripts.
 -   Performance on the evaluated recordings does not guarantee
     equivalent performance on unseen clinical recordings.
--   The Week 6 client-provided 10-recording evaluation is a development
-    dataset, not a documented independent held-out test.
--   The additional 10-recording ElevenLabs evaluation uses synthetic
-    speech and does not replace an independently collected real-world
-    clinical held-out test dataset.
+-   The supplied Week 6 dataset is not an independent held-out clinical
+    test set.
+-   The additional ElevenLabs evaluation uses synthetic speech.
 
 ### Medical Cleaning Limitations
 
@@ -854,24 +748,28 @@ Whisper or Groq outputs.
 
 ### SOAP Generation Limitations
 
--   LLM-generated SOAP notes may omit information or incorrectly
-    classify details.
--   Prompt instructions reduce unsupported content but cannot guarantee
-    that hallucinations never occur.
+-   The current formatter uses deterministic rules and may misclassify
+    complex or mixed sentences.
+-   Missing or ambiguous information in the transcript can affect SOAP
+    section assignment.
 -   The quality of SOAP notes depends on the quality and completeness of
     the input transcript.
--   A successful API response does not prove clinical accuracy.
+-   A successfully generated note does not prove clinical accuracy.
 
 ### Deployment and Evaluation Limitations
 
--   Groq-based SOAP generation requires internet connectivity and a
-    valid API key.
+-   Whisper model files must be available locally; initial model
+    downloads may require internet access.
+-   A fully network-disabled end-to-end run has not been separately
+    certified.
 -   WER measures textual differences, not clinical correctness or
     semantic equivalence.
--   The preliminary SOAP rubric assessment is not independent doctor
-    validation.
--   The application is a CLI-based processing pipeline, not a complete
+-   The application is a CLI-based processing prototype, not a complete
     multi-user clinical deployment platform.
+-   A graphical user interface is not included in the current
+    deliverable.
+-   Independent real-world clinical evaluation and clinician validation
+    remain pending.
 
 **Responsible Use:** All generated transcripts and SOAP notes must be
 reviewed by qualified clinical personnel before use in patient care.
@@ -879,21 +777,51 @@ reviewed by qualified clinical personnel before use in patient care.
 ## 14. Future Improvements
 
 -   Evaluate the system on a separately reserved, independently verified
-    test dataset.
+    clinical test dataset.
 -   Improve medical terminology recognition using domain-specific
     vocabulary.
 -   Introduce confidence-based medical spelling correction.
--   Add automated SOAP quality evaluation with clinician-reviewed
-    reference notes.
+-   Add SOAP quality evaluation using clinician-reviewed reference
+    notes.
 -   Improve clinical entity extraction and section classification.
 -   Add human review and correction functionality.
--   Develop a user-friendly interface for uploading and reviewing
-    recordings.
+-   Consider a user-friendly interface if required for a future
+    deployment.
 -   Explore speaker diarization and structured clinical documentation.
 -   Evaluate performance across different accents and recording
     environments.
+-   Perform a controlled fully offline test with model files pre-cached
+    and network access disabled.
 
-## 15. Acknowledgements
+## 15. Reviewer Guide and Acknowledgements
+
+### Where reviewers should look first
+
+1.  Run `python main.py --help` to view CLI options.
+2.  Run the single-recording command in Section 7.
+3.  Open `final_results/batch_summary.csv` to inspect the 10-recording
+    batch result.
+4.  Inspect matching raw transcript, cleaned transcript, and SOAP note
+    files under `final_results/`.
+5.  Inspect Week 6 evaluation metadata and results under
+    `outputs/week6/neutral_prompt_20261224T143505Z_07ed7f/`.
+6.  Inspect synthetic evaluation evidence under
+    `outputs/held_out_synthetic/`.
+7.  Run `pytest -q` to execute the automated tests.
+
+### Short cover note
+
+The HealthFirst Diagnostics submission contains a local Whisper
+transcription pipeline, medical terminology cleaning, an offline
+rule-based SOAP formatter, CLI single-file and batch processing,
+evaluation evidence, and automated tests. Reviewers are encouraged to
+start with the CLI, then inspect `final_results/batch_summary.csv` and
+the corresponding transcript and SOAP files. The supplied
+development-set and synthetic WER results are reported separately with
+their limitations; independent real-world clinical held-out validation
+remains pending.
+
+### Acknowledgements
 
 Developed as part of the AI/ML internship at **Cynaris Solutions**, for
 the HealthFirst Diagnostics client project.
