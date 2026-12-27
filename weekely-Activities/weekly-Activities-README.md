@@ -435,6 +435,113 @@ This document summarizes the weekly learning activities, practical exercises, an
 - Pushed the branch and used pull requests for review and merging.
 - Kept generated ChromaDB storage files and other local runtime data out of source control.
 
+
+---
+
+## Week 6 — LangChain 
+
+**Project:** AI Capstone — Local AI Assistant with Ollama  
+**Focus:** Use LangChain to build prompt-based chains, maintain conversation history, work with tools and agents, and create a document chatbot using ChromaDB and local Ollama models.
+
+### Day 1 — LangChain Fundamentals: Chains and Prompts
+
+**Focus:** Build and run basic LangChain chains using prompt templates and a local chat model.
+
+**Activities**
+- Configure LangChain to connect to the local Ollama model `llama3.2:3b`.
+- Create a `PromptTemplate` and connect it to `ChatOllama` and `StrOutputParser`.
+- Run the chain with multiple test questions.
+- Implement conversation memory and test a multi-turn conversation.
+- Create a basic ReAct agent with a calculator tool and a web-search demonstration tool.
+- Run sample agent tasks and capture genuine execution evidence.
+
+**Deliverables**
+- `W6D1_LangChain_Fundamentals/main.py`
+- `W6D1_LangChain_Fundamentals/requirements.txt`
+- README setup instructions and execution evidence.
+
+### Day 2 — LangChain Memory and Conversation History
+
+**Focus:** Maintain conversation context across multiple turns using LangChain memory.
+
+**Activities**
+- Connect the local Ollama chat model through LangChain.
+- Build a prompt-based chain and test it with different inputs.
+- Implement `ConversationBufferMemory` to retain the current conversation history.
+- Run multiple conversation turns and check whether earlier context is available.
+- Use a ReAct agent with the available calculator and web-search demonstration tools.
+- Capture genuine execution evidence.
+
+**Deliverables**
+- `W6D2_LangChain_Memory_Conversation_History/main.py`
+- `W6D2_LangChain_Memory_Conversation_History/requirements.txt`
+- README setup instructions and execution evidence.
+
+### Day 3 — LangChain Tools and Agents
+
+**Focus:** Give a LangChain agent access to tools and test how it selects and uses them.
+
+**Activities**
+- Build a LangChain prompt and model chain using `llama3.2:3b`.
+- Configure conversation memory for multi-turn interaction.
+- Create a ReAct agent with a safe calculator tool and a web-search demonstration tool.
+- Test the agent with sample tasks that require tool use.
+- Review the agent's responses and capture genuine execution evidence.
+
+**Deliverables**
+- `W6D3_LangChain_Tools_Agents/main.py`
+- `W6D3_LangChain_Tools_Agents/requirements.txt`
+- README setup instructions and execution evidence.
+
+### Day 4 — RAG Pipeline: LangChain and ChromaDB
+
+**Focus:** Build a retrieval-augmented generation pipeline that retrieves relevant document chunks from ChromaDB and supplies them to a local LLM.
+
+**Activities**
+- Configure Ollama with `nomic-embed-text` for embeddings and `llama3.2:3b` for answer generation.
+- Add sample documents to a ChromaDB collection and generate embeddings.
+- Configure cosine similarity search and test retrieval.
+- Apply metadata filtering to the vector search.
+- Load a PDF, extract its text, and split the text into chunks.
+- Store the PDF chunks and embeddings in ChromaDB.
+- Retrieve the top three relevant chunks for a question and pass the context to the local LLM.
+
+**Deliverables**
+- `W6D4_RAG_LangChain_ChromaDB/main.py`
+- `W6D4_RAG_LangChain_ChromaDB/requirements.txt`
+- PDF added to `W6D4_RAG_LangChain_ChromaDB/documents/` for testing
+- README documentation and execution evidence.
+
+### Day 5 — Week 6 Project: Document Chatbot with LangChain
+
+**Focus:** Combine document loading, chunking, embeddings, vector retrieval, and conversation memory in an interactive PDF question-answering application.
+
+**Activities**
+- Allow the user to select a PDF from the `documents/` folder.
+- Extract PDF text while retaining source-page metadata.
+- Split the extracted text into chunks using a configured chunk size and overlap.
+- Generate embeddings with Ollama's `nomic-embed-text` model and store them in ChromaDB.
+- Retrieve the top three relevant chunks for each question.
+- Use a LangChain prompt and `llama3.2:3b` to generate an answer from the retrieved context.
+- Maintain conversation history during the current session.
+- Display source document and page references with the answer.
+- Test the interactive question-answering flow and capture genuine execution evidence.
+
+**Deliverables**
+- `W6D5_Document_Chatbot_LangChain/main.py`
+- `W6D5_Document_Chatbot_LangChain/requirements.txt`
+- PDF added to `W6D5_Document_Chatbot_LangChain/documents/` for testing
+- README documentation and execution evidence.
+
+### Week 6 — Git Workflow and Review
+
+- Organized the Week 6 exercises into separate day folders, from `W6D1_LangChain_Fundamentals` through `W6D5_Document_Chatbot_LangChain`.
+- Used Ollama with `llama3.2:3b` for local chat and `nomic-embed-text` for document embeddings.
+- Kept generated ChromaDB storage and other local runtime data out of source control.
+- Capture and add genuine execution evidence, then commit and submit the work for review according to the internship workflow.
+
+---
+
 ---
 
 ## Updated Learning Summary
@@ -444,6 +551,7 @@ This document summarizes the weekly learning activities, practical exercises, an
 - **Week 3:** Baseline model training, classification and scoring, decision-tree interpretability, best-model selection, and planning a vector-memory enhancement.
 - **Week 4:** Cross-validation, hyperparameter tuning, evaluation metrics, beginning the vector-memory enhancement, and packaging a model behind a FastAPI service.
 - **Week 5:** Local LLM inference with Ollama, prompt engineering, document embeddings, ChromaDB vector search, metadata filtering, PDF retrieval, and an interactive local PDF Q&A bot.
+- **Week 6:** LangChain prompt templates and chains, conversation memory, tools and ReAct agents, ChromaDB-based RAG, and an interactive document chatbot with source-page references.
 
 ---
 
@@ -454,3 +562,4 @@ This document summarizes the weekly learning activities, practical exercises, an
 - The Week 4 portal indicates 6/6 lessons completed, but the screenshots provided show Days 1–5 only. No details have been invented for an unseen sixth lesson.
 - Deliverables above are the deliverables specified by the portal. Their listing does not independently verify that each file exists in the repository.
 - Add subsequent weeks to this same README as their activity screenshots and completion details become available.
+- Week 6 execution evidence should be captured from actual runs; the deliverable descriptions do not claim that screenshots or runtime results have already been verified.
