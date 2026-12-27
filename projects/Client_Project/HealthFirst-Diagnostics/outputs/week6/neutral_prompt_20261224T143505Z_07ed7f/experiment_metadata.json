@@ -1,0 +1,237 @@
+{
+    "experiment_id": "neutral_prompt_20261224T143505Z_07ed7f",
+    "created_at_utc": "2026-12-24T14:35:05.761717+00:00",
+    "dataset_version": "client-pack-v1",
+    "dataset_status": "development_dataset",
+    "independent_held_out_test_set": false,
+    "expected_recordings": 10,
+    "evaluated_recordings": 10,
+    "model": "small.en",
+    "prompt_strategy": "neutral_medical",
+    "primary_metric": "individual_raw_WER",
+    "individual_recording_threshold_percent": 15.0,
+    "individual_recordings_passing": 10,
+    "individual_recordings_failing": 0,
+    "all_recordings_target_met": true,
+    "corpus_raw_wer_percent": 7.767,
+    "corpus_normalized_wer_percent": 5.3571,
+    "corpus_target_met": true,
+    "python_version": "3.12.3",
+    "jiwer_version": "4.0.0",
+    "whisper_version": "20250625",
+    "pytorch_version": "2.10.0+cu126",
+    "cuda_available": true,
+    "cuda_version": "12.6",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "limitations": [
+        "This is a development dataset, not an independent held-out test set.",
+        "Reference transcripts require human verification against audio.",
+        "Raw WER is the primary metric; normalized WER is supplementary.",
+        "Acceptance requires every individual recording to have raw WER below 15 percent.",
+        "Corpus WER is supplementary and does not replace the individual recording requirement."
+    ],
+    "file_evidence": [
+        {
+            "file": "aiml_medical_audio_01.txt",
+            "audio_sha256": "ba0fa6f5a3c57f40ec8137ef65b10beda9a38ae2f4b8fa3491a716b37508f9e6",
+            "reference_sha256": "4a8bf792da150e05a6108e28cb41606cf2698498b50c2160177f99ef4e4797a2",
+            "hypothesis_sha256": "e7828f931e4ee2194eb5e469c6ddc4a3336d3d8d7403bcb50b22bdb4c13b8016"
+        },
+        {
+            "file": "aiml_medical_audio_02.txt",
+            "audio_sha256": "4bcbfbdcdbc4b78292db8b23871bd2adcdd4d1a6c7869b9b6b53a2091e59d8fb",
+            "reference_sha256": "27c755f6ade09f4ef72810475aafd546beb2eff39eb234d52df75ce6f9bbab91",
+            "hypothesis_sha256": "d2dc4f3db87ef28890765f3c55bd9e727f15d5c8aa57462279ced94716188019"
+        },
+        {
+            "file": "aiml_medical_audio_03.txt",
+            "audio_sha256": "1400e3219dfe28c52bd774c248a1bc473b31311c17543983c31cff41a7dadfc8",
+            "reference_sha256": "f969482d6818fdd24198f67122ab0fb712d3ed011d152cfa0b74abd8cc6696b5",
+            "hypothesis_sha256": "f0c7af54fd6d4cdfcdb627e9f57ca0027b6ac31428e164481d525b376cb95d68"
+        },
+        {
+            "file": "aiml_medical_audio_04.txt",
+            "audio_sha256": "e02af529275bc6638801eeac0e8e8b987f6e8f78a17f2c7613a4dc74f4ceb25e",
+            "reference_sha256": "023ece964a883bf46ade6516d19b18b487d55c771165055b41baa53d01893e2b",
+            "hypothesis_sha256": "24bc79b91ffdb8bed4e341706b025323790325171be92b048d286fa27399993b"
+        },
+        {
+            "file": "aiml_medical_audio_05.txt",
+            "audio_sha256": "cd09a5409cc66159361822c49947ad77fa01ae19fb9c7d02085da3d681936fe1",
+            "reference_sha256": "4de0e4616427a1aa01289e2c8b19adfb209f88c2e4a2e4704cfc5fbb571cc899",
+            "hypothesis_sha256": "f32ba3b1f9eecd4640f01f4ed722d9b3455d8f8ba626dda51c194f6ce3f02d1e"
+        },
+        {
+            "file": "aiml_medical_audio_06.txt",
+            "audio_sha256": "1da280dfb21fa618df719cc3bba476b2b247bd4884397ace0534914d6902311a",
+            "reference_sha256": "0e2943357d5393b8f8f5d86e3a2feaeba860f57caaefe71c9c836435d5c270ea",
+            "hypothesis_sha256": "c87ac40d4f0d8aad6c658f82b19cf3ea6a1f9b87581b7693690e15ccbb95bbb1"
+        },
+        {
+            "file": "aiml_medical_audio_07.txt",
+            "audio_sha256": "bcb0c33f29959bea3fdd3b573fa84e83a400ccf77fd532114681a5420c429f90",
+            "reference_sha256": "e1bd1062ebadc893d75f224363c72383992e306cdc33867cfb886b4a26a8000a",
+            "hypothesis_sha256": "1e36dd52068cc3e16d30ec0907f0942b97ccb83523313bff9801eb63008ef705"
+        },
+        {
+            "file": "aiml_medical_audio_08.txt",
+            "audio_sha256": "fb6ddf415618ec50b48c36a3b7d6d40a9570d6c15fd860bda5fd72f2bcf6cc87",
+            "reference_sha256": "abf31dc00e87bd0f3191ac69d524e65cd9e847fb595730a15654a9e38bb15bc8",
+            "hypothesis_sha256": "6e47c12f3ae6663d0407166fe5936e2e7fe42996b841da007da10e136266a35f"
+        },
+        {
+            "file": "aiml_medical_audio_09.txt",
+            "audio_sha256": "9f8963e00f8bd03c8543d624d24ce174f12858cac11e3a2bf12e5d122f999293",
+            "reference_sha256": "b289190a7d100aa3a9f86df200e71edb1630379215e9024b2fcc2584e85e95b0",
+            "hypothesis_sha256": "78bdb3003665d81d4d30daffb25de0892211fd40739ec83137e738c88c89be36"
+        },
+        {
+            "file": "aiml_medical_audio_10.txt",
+            "audio_sha256": "0cc12e6136575d03161911caa6dbd3dc158421373145db5d9cd5957e1692dd44",
+            "reference_sha256": "b7bbcaeb8ab184841ad921d2d40b00f0f7e939d1f29656e2148588a28b418edf",
+            "hypothesis_sha256": "b7bbcaeb8ab184841ad921d2d40b00f0f7e939d1f29656e2148588a28b418edf"
+        }
+    ],
+    "individual_results": [
+        {
+            "file": "aiml_medical_audio_01.txt",
+            "raw_wer": 6.666666666666667,
+            "normalized_wer": 11.76470588235294,
+            "raw_substitutions": 2,
+            "raw_deletions": 0,
+            "raw_insertions": 0,
+            "reference_words": 30,
+            "normalized_substitutions": 2,
+            "normalized_deletions": 2,
+            "normalized_insertions": 0,
+            "normalized_reference_words": 34,
+            "individual_target_met": true
+        },
+        {
+            "file": "aiml_medical_audio_02.txt",
+            "raw_wer": 10.0,
+            "normalized_wer": 0.0,
+            "raw_substitutions": 1,
+            "raw_deletions": 2,
+            "raw_insertions": 0,
+            "reference_words": 30,
+            "normalized_substitutions": 0,
+            "normalized_deletions": 0,
+            "normalized_insertions": 0,
+            "normalized_reference_words": 33,
+            "individual_target_met": true
+        },
+        {
+            "file": "aiml_medical_audio_03.txt",
+            "raw_wer": 6.451612903225806,
+            "normalized_wer": 2.857142857142857,
+            "raw_substitutions": 2,
+            "raw_deletions": 0,
+            "raw_insertions": 0,
+            "reference_words": 31,
+            "normalized_substitutions": 1,
+            "normalized_deletions": 0,
+            "normalized_insertions": 0,
+            "normalized_reference_words": 35,
+            "individual_target_met": true
+        },
+        {
+            "file": "aiml_medical_audio_04.txt",
+            "raw_wer": 13.513513513513514,
+            "normalized_wer": 10.256410256410255,
+            "raw_substitutions": 2,
+            "raw_deletions": 3,
+            "raw_insertions": 0,
+            "reference_words": 37,
+            "normalized_substitutions": 1,
+            "normalized_deletions": 3,
+            "normalized_insertions": 0,
+            "normalized_reference_words": 39,
+            "individual_target_met": true
+        },
+        {
+            "file": "aiml_medical_audio_05.txt",
+            "raw_wer": 9.67741935483871,
+            "normalized_wer": 0.0,
+            "raw_substitutions": 3,
+            "raw_deletions": 0,
+            "raw_insertions": 0,
+            "reference_words": 31,
+            "normalized_substitutions": 0,
+            "normalized_deletions": 0,
+            "normalized_insertions": 0,
+            "normalized_reference_words": 33,
+            "individual_target_met": true
+        },
+        {
+            "file": "aiml_medical_audio_06.txt",
+            "raw_wer": 12.903225806451612,
+            "normalized_wer": 12.121212121212121,
+            "raw_substitutions": 2,
+            "raw_deletions": 2,
+            "raw_insertions": 0,
+            "reference_words": 31,
+            "normalized_substitutions": 2,
+            "normalized_deletions": 2,
+            "normalized_insertions": 0,
+            "normalized_reference_words": 33,
+            "individual_target_met": true
+        },
+        {
+            "file": "aiml_medical_audio_07.txt",
+            "raw_wer": 7.4074074074074066,
+            "normalized_wer": 6.896551724137931,
+            "raw_substitutions": 0,
+            "raw_deletions": 0,
+            "raw_insertions": 2,
+            "reference_words": 27,
+            "normalized_substitutions": 0,
+            "normalized_deletions": 0,
+            "normalized_insertions": 2,
+            "normalized_reference_words": 29,
+            "individual_target_met": true
+        },
+        {
+            "file": "aiml_medical_audio_08.txt",
+            "raw_wer": 6.666666666666667,
+            "normalized_wer": 6.25,
+            "raw_substitutions": 2,
+            "raw_deletions": 0,
+            "raw_insertions": 0,
+            "reference_words": 30,
+            "normalized_substitutions": 2,
+            "normalized_deletions": 0,
+            "normalized_insertions": 0,
+            "normalized_reference_words": 32,
+            "individual_target_met": true
+        },
+        {
+            "file": "aiml_medical_audio_09.txt",
+            "raw_wer": 3.225806451612903,
+            "normalized_wer": 3.0303030303030303,
+            "raw_substitutions": 0,
+            "raw_deletions": 0,
+            "raw_insertions": 1,
+            "reference_words": 31,
+            "normalized_substitutions": 0,
+            "normalized_deletions": 0,
+            "normalized_insertions": 1,
+            "normalized_reference_words": 33,
+            "individual_target_met": true
+        },
+        {
+            "file": "aiml_medical_audio_10.txt",
+            "raw_wer": 0.0,
+            "normalized_wer": 0.0,
+            "raw_substitutions": 0,
+            "raw_deletions": 0,
+            "raw_insertions": 0,
+            "reference_words": 31,
+            "normalized_substitutions": 0,
+            "normalized_deletions": 0,
+            "normalized_insertions": 0,
+            "normalized_reference_words": 35,
+            "individual_target_met": true
+        }
+    ]
+}
