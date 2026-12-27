@@ -1,0 +1,6 @@
+pypdf
+langchain-chroma
+langchain-ollama
+langchain-core
+langchain-text-splitters
+chromadb
