@@ -1,0 +1,7 @@
+Artificial Intelligence Fundamentals
+
+Artificial intelligence is the field of building computer systems that perform tasks associated with human intelligence. Common areas include machine learning, natural language processing, and computer vision.
+
+Machine learning systems learn patterns from data. Supervised learning uses labelled examples, while unsupervised learning looks for structure in data without labels. Deep learning uses multi-layer neural networks to learn representations.
+
+A responsible AI system should be evaluated for accuracy, reliability, privacy, security, and potential bias. Its limitations should be communicated clearly to users.
