@@ -1,0 +1,52 @@
+
+Cynaris AI Capstone Local Assistant — Demo Knowledge Base
+
+Retrieval-Augmented Generation (RAG)
+Retrieval-Augmented Generation combines information retrieval with a language
+model. The retriever searches a document collection for relevant passages.
+Those passages are added to the model prompt so the model can answer using
+the supplied evidence. RAG can reduce unsupported answers, but it does not
+guarantee correctness.
+
+Document chunking
+Chunking splits long documents into smaller text segments. Chunk size controls
+the approximate amount of text in each segment. Chunk overlap repeats a small
+part of adjacent segments so information near a boundary is less likely to be
+lost. Very small chunks may omit useful context. Very large chunks may include
+irrelevant material and use more prompt tokens.
+
+Embeddings
+An embedding model converts text into numerical vectors. Texts with related
+meaning are expected to have vectors that are close in the embedding space.
+A vector database stores embeddings and supports similarity search. The
+embedding model used to index documents should also be used for queries.
+
+ChromaDB
+ChromaDB is a vector database that can store document text, embeddings, and
+metadata. A similarity search retrieves stored chunks whose vectors are close
+to the query vector. Metadata can be used to identify the source document.
+
+LangChain
+LangChain provides components for loading documents, splitting text, creating
+retrievers, connecting language models, and composing RAG chains. A basic RAG
+flow loads documents, splits them, embeds chunks, stores vectors, retrieves
+relevant chunks, and passes those chunks to a language model.
+
+Ragas evaluation
+Ragas evaluates RAG systems using metrics. Faithfulness checks whether the
+answer is supported by retrieved context. Answer relevancy checks whether the
+answer addresses the question. Context precision measures the relevance of
+retrieved context. Context recall measures whether the retrieved context
+contains the information needed by the reference answer.
+
+Retrieval top-k
+The top-k setting controls how many chunks are returned by the retriever.
+Increasing k can improve coverage and context recall, but may also introduce
+irrelevant chunks and reduce context precision. Decreasing k can make context
+more focused, but may omit useful evidence.
+
+Monitoring a RAG system
+Useful monitoring signals include request count, latency, errors, token usage,
+retrieval hit rate, empty retrievals, user feedback, and evaluation metrics.
+Investigate regressions when a new dataset, prompt, embedding model, or
+retrieval configuration is deployed.
