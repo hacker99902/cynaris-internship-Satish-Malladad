@@ -1,0 +1,7 @@
+Vector Databases and Embeddings
+
+An embedding is a numerical representation of text. Similar text can have vectors that are close in an embedding space. A vector database stores embeddings alongside text and metadata and supports similarity search.
+
+ChromaDB is a vector database that can persist collections locally. Each stored chunk should include useful metadata such as source filename and page or chunk identifier. The same embedding model must be used for indexing and querying.
+
+Cosine similarity compares vector directions. Retrieval quality depends on the embedding model, chunk size, overlap, source quality, and retrieval configuration.

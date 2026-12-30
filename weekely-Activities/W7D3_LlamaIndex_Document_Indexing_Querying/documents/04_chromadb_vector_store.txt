@@ -1,0 +1,7 @@
+ChromaDB as a Vector Store
+
+ChromaDB is a vector database that stores embeddings, text, and metadata. LlamaIndex can connect to ChromaDB through its ChromaVectorStore integration.
+
+With a persistent Chroma collection, vectors can remain available between program runs. The application creates or opens a collection, connects a LlamaIndex VectorStoreIndex to it, and uses the same query engine interface to retrieve relevant document nodes.
+
+A fair latency comparison should use the same source files, embedding model, language model, and ten questions. Measure query execution time consistently and report that first-run model loading or warm-up can affect timing.

@@ -1,0 +1,7 @@
+haystack-ai>=3.2,<4.0
+chroma-haystack>=6.0,<7.0
+sentence-transformers-haystack>=2.2,<3.0
+transformers-haystack>=2.2,<3.0
+pypdf>=5.0
+sentence-transformers>=3.0
+torch>=2.2
