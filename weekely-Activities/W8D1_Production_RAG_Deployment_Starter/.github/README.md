@@ -1,0 +1,1 @@
+The CI workflow runs Ruff and pytest on pushes and pull requests. It publishes a Docker image to GitHub Container Registry (GHCR) only on branch pushes after checks pass. The workflow uses the repository-provided `GITHUB_TOKEN`; enable package write permissions for Actions in repository settings if publishing is denied.
