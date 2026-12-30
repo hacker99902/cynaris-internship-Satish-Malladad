@@ -658,6 +658,119 @@ This document summarizes the weekly learning activities, practical exercises, an
 
 ---
 
+## Week 8 — Production RAG, Evaluation, Deployment, and Capstone
+
+**Project:** AI Capstone — Local AI Assistant with Ollama  
+**Focus:** Apply production-oriented practices to RAG systems, evaluate retrieval and answer quality, deploy a Haystack API, improve documentation and tests, and build a local AI research assistant.
+
+### Day 1 — Production RAG: Evaluation & Optimisation
+
+**Focus:** Prepare a RAG application for production-oriented execution using containerisation, CI automation, and a monitoring strategy.
+
+**Activities**
+- Containerised the ML API using Docker and added a Dockerfile.
+- Added Docker Compose configuration for local service execution.
+- Added a GitHub Actions CI workflow for linting, testing, and image-build automation.
+- Added environment configuration examples and excluded local secrets from source control.
+- Documented a monitoring strategy covering service health, latency, errors, and conditions that may warrant retraining or further investigation.
+- Added API tests and reviewed the deployment configuration.
+
+**Deliverables**
+- `W8D1_Production_RAG_Deployment_Starter/`
+- `Dockerfile` and `docker-compose.yml`
+- GitHub Actions workflow under `.github/workflows/`
+- `docs/monitoring-strategy.md`
+- `tests/test_api.py`, setup documentation, and self-review notes.
+
+### Day 2 — RAG Evaluation with Ragas Framework
+
+**Focus:** Evaluate a retrieval-augmented generation pipeline using RAGAS metrics and record baseline evaluation results.
+
+**Activities**
+- Prepared a RAG evaluation dataset with question-and-answer pairs and supporting context.
+- Implemented the evaluation pipeline using the RAGAS framework.
+- Evaluated the pipeline using faithfulness, answer relevancy, context precision, and context recall.
+- Saved evaluation inputs and result artifacts in structured formats for inspection and comparison.
+- Documented the evaluation workflow and reviewed the results.
+
+**Deliverables**
+- `W8D2_RAGAS_Evaluation_Starter/`
+- `ragas_pipeline.py`
+- `knowledge_base.txt` and `qa_pairs.json`
+- `outputs/baseline_results.csv` and `outputs/baseline_results.json`
+- README instructions, self-review notes, and evidence.
+
+### Day 3 — Deployment: Haystack API on Railway
+
+**Focus:** Build and evaluate a Haystack retrieval pipeline using BM25 and dense retrieval, with the task oriented toward API deployment on Railway.
+
+**Activities**
+- Built a Haystack pipeline to process PDF documents and prepare them for retrieval.
+- Added five PDF documents to the evaluation corpus.
+- Implemented BM25 retrieval and ran the evaluation questions.
+- Implemented dense retrieval and compared its retrieval results with BM25 using the same question set.
+- Added scripts and output structures for retrieval scoring and comparison.
+- Prepared the Railway deployment configuration and application entry point.
+
+**Deliverables**
+- `W8D3_Haystack_Railway_Starter/`
+- Haystack application and pipeline modules under `app/`
+- `run_evaluation.py` and `score_precision.py`
+- `data/relevance_judgements.csv` and PDF files under `data/pdfs/`
+- Railway configuration, requirements, README instructions, self-review notes, and evidence.
+
+**Validation note:** The evaluation scripts and result artifacts were prepared as part of the task. Any final metric values should be taken from the generated evaluation output rather than assumed from the task description.
+
+### Day 4 — Documentation, Testing & Code Review
+
+**Focus:** Improve project maintainability through structured documentation, API contract tests, and code review.
+
+**Activities**
+- Prepared reusable project-documentation and API-documentation templates.
+- Added testing and release notes describing the validation workflow.
+- Implemented API contract tests for the assigned project interface.
+- Reviewed the documentation and code structure using the self-review checklist.
+- Recorded the documentation and testing work for mentor review.
+
+**Deliverables**
+- `W8D4_Documentation_Testing_CodeReview_Starter/`
+- `docs/PROJECT_DOCUMENTATION_TEMPLATE.md`
+- `docs/API_DOCUMENTATION_TEMPLATE.md`
+- `docs/TESTING_AND_RELEASE_NOTES.md`
+- `tests_w8d4/test_api_contract.py`
+- README instructions and self-review notes.
+
+### Day 5 — 2M Capstone: Local AI Research Assistant
+
+**Focus:** Implement a local AI research assistant prototype with a modular application structure, configurable settings, RAG functionality, and tests.
+
+**Activities**
+- Created the application structure and configuration module for the local research assistant.
+- Implemented the application entry point, RAG functionality, and request/response schemas.
+- Added a command-line interface for interacting with the assistant.
+- Added sample research content for local retrieval and question answering.
+- Added API and schema tests.
+- Documented the system architecture and reviewed the implementation.
+
+**Deliverables**
+- `W8D5_Local_AI_Research_Assistant_Starter/`
+- Application modules: `app/main.py`, `app/cli.py`, `app/config.py`, `app/rag.py`, and `app/schemas.py`
+- `data/research/sample_rag_overview.md`
+- `docs/ARCHITECTURE.md`
+- `tests/test_api.py` and `tests/test_schemas.py`
+- Requirements, README instructions, self-review notes, and evidence.
+
+### Week 8 — Git Workflow and Review
+
+- Used the Week 8 feature branch: `feat/aiml-W8-Satish-Malladad`.
+- Organized the work into five daily task folders, from W8D1 through W8D5.
+- Created two descriptive commits for each day: one implementation commit and one documentation/evidence commit, for 10 daily commits in total.
+- Synced the branch with its remote tracking branch, then pushed the completed Week 8 branch to GitHub.
+- Kept local environment files, generated databases, and unrelated working files out of the Week 8 commits.
+- The Week 8 branch was pushed successfully. Pull-request creation still requires resolving the GitHub permission validation message shown in the repository interface.
+
+---
+
 ## Updated Learning Summary
 
 - **Week 1:** Project setup, repository and codebase exploration, data-flow understanding, sample-data loading, and producing an initial application output.
@@ -667,6 +780,7 @@ This document summarizes the weekly learning activities, practical exercises, an
 - **Week 5:** Local LLM inference with Ollama, prompt engineering, document embeddings, ChromaDB vector search, metadata filtering, PDF retrieval, and an interactive local PDF Q&A bot.
 - **Week 6:** LangChain prompt templates and chains, conversation memory, tools and ReAct agents, ChromaDB-based RAG, and an interactive document chatbot with source-page references.
 - **Week 7:** Haystack BM25 and dense retrieval, LlamaIndex document indexing, local Ollama model comparison, and a multi-document RAG workflow using LangChain, ChromaDB, LangGraph, CrewAI, and MLflow.
+- **Week 8:** Production-oriented RAG deployment with Docker and GitHub Actions, RAGAS evaluation, Haystack BM25 and dense-retrieval comparison, documentation and API testing, and a local AI research assistant capstone.
 
 ---
 
