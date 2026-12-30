@@ -1,0 +1,144 @@
+{
+  "run_name": "baseline",
+  "top_k": 2,
+  "model": "llama3.2:3b",
+  "embedding_model": "nomic-embed-text",
+  "metrics_mean": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.7760897376460866,
+    "context_precision": 0.49999999995,
+    "context_recall": 0.9428571428571428
+  },
+  "rows": [
+    {
+      "user_input": "What are the main stages in a basic RAG flow?",
+      "retrieved_contexts": [
+        "Monitoring a RAG system\nUseful monitoring signals include request count, latency, errors, token usage,\nretrieval hit rate, empty retrievals, user feedback, and evaluation metrics.\nInvestigate regressions when a new dataset, prompt, embedding model, or\nretrieval configuration is deployed.",
+        "Ragas evaluation\nRagas evaluates RAG systems using metrics. Faithfulness checks whether the\nanswer is supported by retrieved context. Answer relevancy checks whether the\nanswer addresses the question. Context precision measures the relevance of\nretrieved context. Context recall measures whether the retrieved context\ncontains the information needed by the reference answer."
+      ],
+      "response": "The main stages in a basic RAG (Relevance, Accuracy, and Generalizability) flow are:\n\n1. Monitoring\n2. Investigating Regressions\n3. Ragas Evaluation ( Faithfulness, Answer Relevancy, Context Precision, and Context Recall)",
+      "reference": "A basic RAG flow loads documents, splits them into chunks, embeds the chunks, stores vectors, retrieves relevant chunks, and passes those chunks to a language model.",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "context_precision": 0.49999999995,
+      "context_recall": 1.0
+    },
+    {
+      "user_input": "Why is chunk overlap used?",
+      "retrieved_contexts": [
+        "Document chunking\nChunking splits long documents into smaller text segments. Chunk size controls\nthe approximate amount of text in each segment. Chunk overlap repeats a small\npart of adjacent segments so information near a boundary is less likely to be\nlost. Very small chunks may omit useful context. Very large chunks may include\nirrelevant material and use more prompt tokens.",
+        "Retrieval top-k\nThe top-k setting controls how many chunks are returned by the retriever.\nIncreasing k can improve coverage and context recall, but may also introduce\nirrelevant chunks and reduce context precision. Decreasing k can make context\nmore focused, but may omit useful evidence."
+      ],
+      "response": "Chunk overlap is used to reduce information loss near boundaries between chunks, ensuring that context is preserved.",
+      "reference": "Chunk overlap repeats a small part of adjacent chunks so information near a chunk boundary is less likely to be lost.",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "context_precision": NaN,
+      "context_recall": 1.0
+    },
+    {
+      "user_input": "What does an embedding model do?",
+      "retrieved_contexts": [
+        "Embeddings\nAn embedding model converts text into numerical vectors. Texts with related\nmeaning are expected to have vectors that are close in the embedding space.\nA vector database stores embeddings and supports similarity search. The\nembedding model used to index documents should also be used for queries.",
+        "LangChain\nLangChain provides components for loading documents, splitting text, creating\nretrievers, connecting language models, and composing RAG chains. A basic RAG\nflow loads documents, splits them, embeds chunks, stores vectors, retrieves\nrelevant chunks, and passes those chunks to a language model."
+      ],
+      "response": "An embedding model converts text into numerical vectors, allowing for similarity search and retrieval of related texts.",
+      "reference": "An embedding model converts text into numerical vectors so semantically related text can be compared in embedding space.",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "context_precision": NaN,
+      "context_recall": 0.7142857142857143
+    },
+    {
+      "user_input": "What information can ChromaDB store?",
+      "retrieved_contexts": [
+        "ChromaDB\nChromaDB is a vector database that can store document text, embeddings, and\nmetadata. A similarity search retrieves stored chunks whose vectors are close\nto the query vector. Metadata can be used to identify the source document.",
+        "Embeddings\nAn embedding model converts text into numerical vectors. Texts with related\nmeaning are expected to have vectors that are close in the embedding space.\nA vector database stores embeddings and supports similarity search. The\nembedding model used to index documents should also be used for queries."
+      ],
+      "response": "ChromaDB can store document text, embeddings, and metadata.",
+      "reference": "ChromaDB can store document text, embeddings, and metadata.",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "context_precision": NaN,
+      "context_recall": 1.0
+    },
+    {
+      "user_input": "What does retrieval top-k control?",
+      "retrieved_contexts": [
+        "Retrieval top-k\nThe top-k setting controls how many chunks are returned by the retriever.\nIncreasing k can improve coverage and context recall, but may also introduce\nirrelevant chunks and reduce context precision. Decreasing k can make context\nmore focused, but may omit useful evidence.",
+        "Monitoring a RAG system\nUseful monitoring signals include request count, latency, errors, token usage,\nretrieval hit rate, empty retrievals, user feedback, and evaluation metrics.\nInvestigate regressions when a new dataset, prompt, embedding model, or\nretrieval configuration is deployed."
+      ],
+      "response": "Retrieval top-k controls the number of chunks returned by the retriever, which can impact coverage and context recall, but may also introduce irrelevant chunks and reduce context precision.",
+      "reference": "Top-k controls how many chunks the retriever returns for a query.",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "context_precision": NaN,
+      "context_recall": 1.0
+    },
+    {
+      "user_input": "What is faithfulness in Ragas?",
+      "retrieved_contexts": [
+        "Ragas evaluation\nRagas evaluates RAG systems using metrics. Faithfulness checks whether the\nanswer is supported by retrieved context. Answer relevancy checks whether the\nanswer addresses the question. Context precision measures the relevance of\nretrieved context. Context recall measures whether the retrieved context\ncontains the information needed by the reference answer.",
+        "Monitoring a RAG system\nUseful monitoring signals include request count, latency, errors, token usage,\nretrieval hit rate, empty retrievals, user feedback, and evaluation metrics.\nInvestigate regressions when a new dataset, prompt, embedding model, or\nretrieval configuration is deployed."
+      ],
+      "response": "Faithfulness in Ragas checks whether the answer is supported by retrieved context.",
+      "reference": "Faithfulness checks whether claims in the generated answer are supported by the retrieved context.",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "context_precision": NaN,
+      "context_recall": 0.7142857142857143
+    },
+    {
+      "user_input": "What does answer relevancy measure?",
+      "retrieved_contexts": [
+        "Ragas evaluation\nRagas evaluates RAG systems using metrics. Faithfulness checks whether the\nanswer is supported by retrieved context. Answer relevancy checks whether the\nanswer addresses the question. Context precision measures the relevance of\nretrieved context. Context recall measures whether the retrieved context\ncontains the information needed by the reference answer.",
+        "Cynaris AI Capstone Local Assistant \u2014 Demo Knowledge Base\n\nRetrieval-Augmented Generation (RAG)\nRetrieval-Augmented Generation combines information retrieval with a language\nmodel. The retriever searches a document collection for relevant passages.\nThose passages are added to the model prompt so the model can answer using\nthe supplied evidence. RAG can reduce unsupported answers, but it does not\nguarantee correctness."
+      ],
+      "response": "Answer relevancy measures whether the answer addresses the question.",
+      "reference": "Answer relevancy checks whether the generated response addresses the user's question.",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "context_precision": NaN,
+      "context_recall": 1.0
+    },
+    {
+      "user_input": "What is the difference between context precision and context recall?",
+      "retrieved_contexts": [
+        "Ragas evaluation\nRagas evaluates RAG systems using metrics. Faithfulness checks whether the\nanswer is supported by retrieved context. Answer relevancy checks whether the\nanswer addresses the question. Context precision measures the relevance of\nretrieved context. Context recall measures whether the retrieved context\ncontains the information needed by the reference answer.",
+        "Retrieval top-k\nThe top-k setting controls how many chunks are returned by the retriever.\nIncreasing k can improve coverage and context recall, but may also introduce\nirrelevant chunks and reduce context precision. Decreasing k can make context\nmore focused, but may omit useful evidence."
+      ],
+      "response": "Context precision measures the relevance of retrieved context, while context recall measures whether the retrieved context contains the information needed by the reference answer.",
+      "reference": "Context precision measures the relevance of retrieved context, while context recall checks whether the retrieved context contains the information needed by the reference answer.",
+      "faithfulness": NaN,
+      "answer_relevancy": 0.7760897376460866,
+      "context_precision": NaN,
+      "context_recall": 1.0
+    },
+    {
+      "user_input": "What can happen if top-k is increased?",
+      "retrieved_contexts": [
+        "Retrieval top-k\nThe top-k setting controls how many chunks are returned by the retriever.\nIncreasing k can improve coverage and context recall, but may also introduce\nirrelevant chunks and reduce context precision. Decreasing k can make context\nmore focused, but may omit useful evidence.",
+        "Document chunking\nChunking splits long documents into smaller text segments. Chunk size controls\nthe approximate amount of text in each segment. Chunk overlap repeats a small\npart of adjacent segments so information near a boundary is less likely to be\nlost. Very small chunks may omit useful context. Very large chunks may include\nirrelevant material and use more prompt tokens."
+      ],
+      "response": "Increasing top-k (k) can introduce irrelevant chunks and reduce context precision.",
+      "reference": "Increasing top-k can improve coverage and context recall, but may also introduce irrelevant chunks and reduce context precision.",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "context_precision": NaN,
+      "context_recall": 1.0
+    },
+    {
+      "user_input": "Which model should be used to embed a query if documents were indexed with an embedding model?",
+      "retrieved_contexts": [
+        "Embeddings\nAn embedding model converts text into numerical vectors. Texts with related\nmeaning are expected to have vectors that are close in the embedding space.\nA vector database stores embeddings and supports similarity search. The\nembedding model used to index documents should also be used for queries.",
+        "ChromaDB\nChromaDB is a vector database that can store document text, embeddings, and\nmetadata. A similarity search retrieves stored chunks whose vectors are close\nto the query vector. Metadata can be used to identify the source document."
+      ],
+      "response": "ChromaDB. The question states that the embedding model used to index documents should also be used for queries, which aligns with ChromaDB's functionality.",
+      "reference": "Use the same embedding model that was used to index the documents.",
+      "faithfulness": 1.0,
+      "answer_relevancy": NaN,
+      "context_precision": NaN,
+      "context_recall": 1.0
+    }
+  ]
+}

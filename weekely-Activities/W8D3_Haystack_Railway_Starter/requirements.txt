@@ -1,0 +1,8 @@
+
+haystack-ai==2.20.0
+pypdf==5.9.0
+sentence-transformers==5.1.0
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+requests==2.32.5
+pandas==2.3.2

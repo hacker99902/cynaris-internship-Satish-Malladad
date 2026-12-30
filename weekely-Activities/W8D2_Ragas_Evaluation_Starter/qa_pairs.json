@@ -1,0 +1,42 @@
+[
+  {
+    "question": "What are the main stages in a basic RAG flow?",
+    "ground_truth": "A basic RAG flow loads documents, splits them into chunks, embeds the chunks, stores vectors, retrieves relevant chunks, and passes those chunks to a language model."
+  },
+  {
+    "question": "Why is chunk overlap used?",
+    "ground_truth": "Chunk overlap repeats a small part of adjacent chunks so information near a chunk boundary is less likely to be lost."
+  },
+  {
+    "question": "What does an embedding model do?",
+    "ground_truth": "An embedding model converts text into numerical vectors so semantically related text can be compared in embedding space."
+  },
+  {
+    "question": "What information can ChromaDB store?",
+    "ground_truth": "ChromaDB can store document text, embeddings, and metadata."
+  },
+  {
+    "question": "What does retrieval top-k control?",
+    "ground_truth": "Top-k controls how many chunks the retriever returns for a query."
+  },
+  {
+    "question": "What is faithfulness in Ragas?",
+    "ground_truth": "Faithfulness checks whether claims in the generated answer are supported by the retrieved context."
+  },
+  {
+    "question": "What does answer relevancy measure?",
+    "ground_truth": "Answer relevancy checks whether the generated response addresses the user's question."
+  },
+  {
+    "question": "What is the difference between context precision and context recall?",
+    "ground_truth": "Context precision measures the relevance of retrieved context, while context recall checks whether the retrieved context contains the information needed by the reference answer."
+  },
+  {
+    "question": "What can happen if top-k is increased?",
+    "ground_truth": "Increasing top-k can improve coverage and context recall, but may also introduce irrelevant chunks and reduce context precision."
+  },
+  {
+    "question": "Which model should be used to embed a query if documents were indexed with an embedding model?",
+    "ground_truth": "Use the same embedding model that was used to index the documents."
+  }
+]
